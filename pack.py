@@ -14,9 +14,9 @@ assert set('MapKit WebKit UIKit Foundation CoreMotion CoreLocation JavaScriptCor
 assert 50 in commands and 0x80000028 in commands and 29 not in commands
 assert P('engine.js').read_text(encoding='utf-8-sig').encode() in b
 assert P('panel.html').read_text(encoding='utf8').encode() in b
-d=dict(CFBundleExecutable='WakeRide',CFBundleName='WakeRide',CFBundleDisplayName='醒站',CFBundleIdentifier='cn.lxh0626.wakeride',CFBundleInfoDictionaryVersion='6.0',CFBundlePackageType='APPL',CFBundleVersion='11',CFBundleShortVersionString='5.2',CFBundleSupportedPlatforms=['iPhoneOS'],MinimumOSVersion='17.0',UIDeviceFamily=[1],LSRequiresIPhoneOS=True,UILaunchScreen={},UISupportedInterfaceOrientations=['UIInterfaceOrientationPortrait'],NSLocationWhenInUseUsageDescription='保存下车点并在行程中监测到站和过站，锁屏后继续定位。',NSMotionUsageDescription='在省电模式下感知停稳以辅助定位。',UIBackgroundModes=['location'],CFBundleIcons=dict(CFBundlePrimaryIcon=dict(CFBundleIconFiles=['Icon60'])))
+d=dict(CFBundleExecutable='WakeRide',CFBundleName='WakeRide',CFBundleDisplayName='醒站',CFBundleIdentifier='cn.lxh0626.wakeride',CFBundleInfoDictionaryVersion='6.0',CFBundlePackageType='APPL',CFBundleVersion='12',CFBundleShortVersionString='5.3',CFBundleSupportedPlatforms=['iPhoneOS'],MinimumOSVersion='17.0',UIDeviceFamily=[1],LSRequiresIPhoneOS=True,UILaunchScreen={},UISupportedInterfaceOrientations=['UIInterfaceOrientationPortrait'],NSLocationWhenInUseUsageDescription='保存下车点并在行程中监测到站和过站，锁屏后继续定位。',NSMotionUsageDescription='在省电模式下感知停稳以辅助定位。',UIBackgroundModes=['location'],CFBundleIcons=dict(CFBundlePrimaryIcon=dict(CFBundleIconFiles=['Icon60'])))
 out=P('../../outputs');out.mkdir(exist_ok=True)
-f=out/'WakeRide-5.2-Status-unsigned.ipa'
+f=out/'WakeRide-5.3-Status-unsigned.ipa'
 root='Payload/WakeRide.app/'
 with zipfile.ZipFile(f,'w',8) as z:
  a=zipfile.ZipInfo(root+'WakeRide');a.create_system=3;a.external_attr=0o100755<<16;z.writestr(a,b)

@@ -39,7 +39,7 @@ msg('overlay','title',out='polyTitle');msg('polyTitle','isEqualToString:',string
 msg('+UIColor','systemOrangeColor',out='stroke');emit('b Lstroke','LblueStroke:');msg('+UIColor','systemBlueColor',out='stroke');emit('Lstroke:');msg('rr','setStrokeColor:','stroke');msg('rr','setLineWidth:',d=[5])
 emit('LreturnRenderer:');msg('rr','autorelease');end()
 start('bridge');emit('mov x0,x3');save('scriptMessage');msg('scriptMessage','body',out='bodyObj');key('type',out='event')
-actions=['testLevel','resize','erase','audio','listen','ready','draw','focus','center','cfg','record','finish','search','road','follow','pin']+['start','stop','awake','refresh','test']
+actions=['dock','testLevel','resize','erase','audio','listen','ready','draw','focus','center','cfg','record','finish','search','road','follow','pin']+['start','stop','awake','refresh','test']
 for a in actions:
  msg('event','isEqualToString:',string(a));emit('cbnz w0,Ldo'+a)
 emit('b LbridgeEnd')
@@ -79,7 +79,8 @@ webEval(string('erased(true)'));emit('b LbridgeEnd','LremoveError:');webEval(str
 key('base64',out='base64');msg('+NSData','alloc');msg('.','initWithBase64EncodedString:options:','base64',0,out='wavData')
 msg('wavData','autorelease');msg('wavData','writeToURL:atomically:','wavURL',1);branch('LaudioFail')
 webEval(string('imported(true)'));emit('b LbridgeEnd','LaudioFail:');webEval(string('imported(false)'))
-action('ready');js('render()','result');call('syncUI')
+action('dock');msg('liveClass','syncDock:state:','web','bodyObj')
+action('ready');msg('liveClass','installDock:','web');js('render()','result');call('syncUI')
 for a in ['start','stop','awake','refresh','test']:
  action(a)
  if a=='start':key('minutes',out='minutes');put('requestMinutes','minutes')
