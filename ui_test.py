@@ -43,6 +43,20 @@ with sync_playwright() as pw:
  }""")
  page.evaluate("use(0);window.dockButton=$('dock').querySelector('button');go('settings')")
  assert page.evaluate("dockButton===$('dock').querySelector('button')")
+ page.wait_for_timeout(450)
+ for width in [320,375,440]:
+  page.set_viewport_size({'width':width,'height':956})
+  assert page.evaluate("""()=>{
+   const groups=[...document.querySelectorAll('#root .soundStage')]
+   return groups.length===8&&groups.every(g=>{
+    const [title,level,tone,listen,media]=g.querySelectorAll('b,select,button')
+    tone.options[tone.selectedIndex].text='已经到站提醒音频测试'.repeat(6)
+    const [a,b,c,d,e]=[title,level,tone,listen,media].map(x=>x.getBoundingClientRect())
+    return level.getAttribute('aria-label')===title.textContent+'通知级别'&&a.right<=b.left&&a.bottom<=b.bottom&&b.bottom<=c.top&&c.top===d.top&&d.top===e.top&&e.right<=g.getBoundingClientRect().right+1
+   })
+  }""")
+ page.locator('#root .soundStage').first.scroll_into_view_if_needed()
+ page.locator('#root .soundStage').first.screenshot(path='stage.png')
  page.locator('select[aria-label$=通知级别]').first.select_option('time')
  assert page.evaluate("line().sensitive.timer&&!c.lines[1].sensitive")
  page.evaluate("testLevel(true)")
