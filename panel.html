@@ -9,10 +9,10 @@ main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 1
 #dock{flex:none;border-top:1px solid #e0eae8;padding:5px 15px max(30px,env(safe-area-inset-bottom));background:white}
 #dock nav,#dock .row{margin:0;padding:0;border:0}#dock button{min-height:46px}
 #toast{bottom:88px;white-space:normal;text-align:center;max-width:90%}
-#root nav{display:none}.line select{font-size:16px}.line .grow{min-width:0}
+:is(#root,[data-copy="root"]) nav{display:none}.line select{font-size:16px}.line .grow{min-width:0}
 
-.card button.go,#saveSound{background:#087f70;color:#fff;-webkit-text-fill-color:#fff;margin-top:10px}
-#saveSound:disabled{opacity:.8}.subnav{margin:12px 0}.subnav button{min-height:37px}.scope,.fieldRow,.flip{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card button.go,:is(#saveSound,[data-copy="saveSound"]){background:#087f70;color:#fff;-webkit-text-fill-color:#fff;margin-top:10px}
+:is(#saveSound,[data-copy="saveSound"]):disabled{opacity:.8}.subnav{margin:12px 0}.subnav button{min-height:37px}.scope,.fieldRow,.flip{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .scope{padding:5px 3px}.scope b{font-size:17px}.scope div{min-width:0;overflow-wrap:anywhere}
 .pref{margin:12px 0;background:#f5f8f8;border:1px solid #eaf0ef;border-radius:19px;padding:15px}
 .pref>small{margin:5px 0 3px}.pref b,.flip b{font-size:16px}.pref .card{padding:0;margin:14px 0;background:none}
@@ -23,13 +23,19 @@ main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 1
 .pref h4{margin:18px 0 5px;color:#08786b}.reset{background:white;color:#08786b;margin-top:14px;width:100%}
 #grip:active .bar{background:#087f70}
 
-#chips{display:flex;overflow-x:auto;gap:6px;scrollbar-width:none}#chips button{white-space:nowrap;flex:none}#chips button[aria-pressed=true]{background:#143f3b;color:white}
-#root h2{overflow-wrap:anywhere}.quick{font-weight:600;padding:0 3px;margin:11px 0 15px}.quick select{font-size:16px}
+:is(#chips,[data-copy="chips"]){display:flex;overflow-x:auto;gap:6px;scrollbar-width:none}:is(#chips,[data-copy="chips"]) button{white-space:nowrap;flex:none}:is(#chips,[data-copy="chips"]) button[aria-pressed=true]{background:#143f3b;color:white}
+:is(#root,[data-copy="root"]) h2{overflow-wrap:anywhere}.quick{font-weight:600;padding:0 3px;margin:11px 0 15px}.quick select{font-size:16px}
 .summary,.banner{background:#eaf7f3;color:#155749;padding:15px;border-radius:17px;line-height:1.55}.summary p{margin:8px 0;font-size:14px}.summary small,.banner small{color:#47756e}.banner .danger{color:#ac442c}.tag{background:#def4ee;color:#076654;padding:7px 11px;border-radius:20px;font-size:12px}.tag.bad{background:#ffede8;color:#ba4027}
 .trip{margin:12px 0;gap:6px}.trip b{font-size:clamp(16px,4.6vw,22px);white-space:nowrap}.trip div+div{padding-left:8px}
-details{padding:12px;border:1px solid #e1ebeb;border-radius:16px}summary{font-weight:600;color:#327068;cursor:pointer}#tele{font-size:13px;line-height:1.65}
+details{padding:12px;border:1px solid #e1ebeb;border-radius:16px}summary{font-weight:600;color:#327068;cursor:pointer}:is(#tele,[data-copy="tele"]){font-size:13px;line-height:1.65}
 dialog{width:88%;max-width:390px;background:white;border:none;border-radius:22px;padding:20px;color:#17353b}dialog::backdrop{background:#0e2e375e}dialog p{line-height:1.6;color:#567178}dialog button{min-height:45px}
-#dock .bad{font-size:14px}.line button{min-width:34px;min-height:42px}#roundDetails[hidden]{display:none}#root .pref .card{margin-top:0}
+#dock .bad{font-size:14px}.line button{min-width:34px;min-height:42px}:is(#roundDetails,[data-copy="roundDetails"])[hidden]{display:none}:is(#root,[data-copy="root"]) .pref .card{margin-top:0}
+@media (prefers-reduced-motion:no-preference){
+ button{transition:opacity .12s,scale .14s}
+ button:active{scale:.975}
+ dialog[open]{animation:appear .22s ease-out}
+ @keyframes appear{from{opacity:0;translate:0 10px}}
+}
 </style>
 <div id="grip"><div class="bar"></div></div><main id="root">正在载入路线…</main><footer id="dock"></footer><div id="toast"></div>
 <dialog id="confirmBox"><h2 id="askTitle"></h2><p id="askText"></p><div class="row"><button autofocus onclick="$('confirmBox').close()">取消</button><button class="bad" id="askYes"></button></div></dialog><script>
@@ -41,7 +47,11 @@ function icon(i){return '<svg width="21" height="21" viewBox="0 0 24 24" fill="n
 function receive(data){
  let first=!v,changed=first||v.ride!==data.ride||v.recording!==data.recording
  v=data;c=data.cfg
- if(changed){oneTrip=null;$('root').scrollTop=0;tab=v.ride?'ride':v.recording?'record':'home';paint();draw(line(),true);return}
+ if(changed){
+  const next=v.ride?'ride':v.recording?'record':'home'
+  const enter=first?()=>{}:transitionTo(next)
+  oneTrip=null;$('root').scrollTop=0;tab=next;paint();enter();draw(line(),true);return
+ }
  if(tab==='record'||tab==='ride'){if(tab==='ride'||v.recording)paint();if(v.last&&v.track!==lastCount){lastCount=v.track;if(tab==='record')focusPoints([v.last])}}
  if(tab==='home'&&$('location'))$('location').textContent=v.detail
  if(previous!==v.message&&!first&&tab!=='ride')toast(v.message)
@@ -64,15 +74,48 @@ function draw(r,fit=false,blank=false){
  send('draw',o);if(fit)focusPoints([...(path.length?path:points),...tail])
 }
 function commit(){send('cfg',{cfg:c})}
-function go(t){
+function reducedMotion(){
+ return typeof window.matchMedia==='function'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+let stopTransition=null
+// Snapshot only the scrollable content. The grip and dock remain interactive.
+function transitionTo(next,direction=0){
+ const root=$('root')
+ if(stopTransition)stopTransition()
+ if(!root||typeof root.animate!=='function'||reducedMotion()||(tab===next&&!direction))return ()=>{}
+ const depth={home:0,routes:1,settings:2,system:3,sounds:4,edit:3,pick:4,ride:1,record:2}
+ const sign=direction||((depth[next]??3)<(depth[tab]??3)?-1:1)
+ const old=root.cloneNode(true)
+ old.dataset.copy='root';old.removeAttribute('id')
+ old.querySelectorAll('[id]').forEach(el=>{el.dataset.copy=el.id;el.removeAttribute('id')})
+ old.setAttribute('aria-hidden','true')
+ old.inert=true
+ old.style.cssText='position:fixed;left:0;right:0;top:'+root.offsetTop+'px;bottom:'+$('dock').offsetHeight+'px;overflow:hidden;pointer-events:none'
+ document.body.append(old)
+ old.scrollTop=root.scrollTop
+ const chips=old.querySelector('[data-copy=chips]')
+ if(chips)chips.scrollLeft=$('chips').scrollLeft
+ return ()=>{
+  const timing={duration:290,easing:'cubic-bezier(.22,.75,.22,1)'}
+  const incoming=root.animate([{opacity:0,transform:'translateX('+sign*32+'px)'},{opacity:1,transform:'none'}],timing)
+  const outgoing=old.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateX('+(-sign*18)+'px)'}],{...timing,duration:175,fill:'forwards'})
+  const cleanup=()=>{
+   incoming.onfinish=incoming.oncancel=null
+   incoming.cancel();outgoing.cancel();old.remove();stopTransition=null
+  }
+  stopTransition=incoming.onfinish=incoming.oncancel=cleanup
+ }
+}
+function go(t,direction=0){
  if(sim){clearInterval(sim);sim=null}
  demo=null
  if(planning)return toast('正在规划路线')
- $('root').scrollTop=0;tab=t;if(t==='settings'||t==='sounds'||t==='system')resize(.8);else if(t==='home'||t==='pick')resize(.48);send('pin',{hide:t!=='pick'});paint();scrollTo(0,0)
+ const enter=transitionTo(t,direction)
+ $('root').scrollTop=0;tab=t;if(t==='settings'||t==='sounds'||t==='system')resize(.8);else if(t==='home'||t==='pick')resize(.48);send('pin',{hide:t!=='pick'});paint();enter();scrollTo(0,0)
  if(t==='home')draw(line(),true)
 }
 function nav(){return '<nav>'+['home','routes','settings'].map((k,i)=>'<button class="'+((tab===k||k==='settings'&&['system','sounds','practice'].includes(tab))?'active':'')+'" onclick="go(\''+k+'\')">'+icon(i)+['守护','我的路线','设置'][i]+'</button>').join('')+'</nav>'}
-function use(i){oneTrip=null;c.i=i;commit();go('home')}
+function use(i){const dir=tab==='home'?Math.sign(i-c.i):0;oneTrip=null;c.i=i;commit();go('home',dir)}
 function dist(p){let n=0;for(let i=1;i<p.length;i++){let a=p[i-1],b=p[i];n+=111.195*Math.hypot(a.x-b.x,(a.y-b.y)*Math.cos(a.x*Math.PI/180))}return n}
 function splitHeader(system){
  return `<div class="row"><h2>设置</h2><button class="fit green" onclick="go('home')">完成</button></div>
@@ -235,11 +278,11 @@ function editTail(){
  parentRoute=d;tailMode=true;undoPoint=null
  let start=clone(d.points.at(-1))
  d=d.tail?clone(d.tail):{name:'过站路线',points:d.beyond?[start,clone(d.beyond)]:[start]}
- beforeTail=JSON.stringify(d);go('edit');draw(d,true)
+ beforeTail=JSON.stringify(d);go('edit',1);draw(d,true)
 }
 function backEdit(){
  undoPoint=null;if(!tailMode){go(editingFrom);if(editingFrom!=='home')draw(line(),true);return}
- d=parentRoute;parentRoute=null;tailMode=false;go('edit');draw(d,true)
+ d=parentRoute;parentRoute=null;tailMode=false;go('edit',-1);draw(d,true)
 }
 function saveRoute(){if(planning)return toast('请等待规划完成');
  if(tailMode){
@@ -409,7 +452,7 @@ function telemetry(){
  return '定位精度 '+(v.fix.accuracy?'±'+Math.round(v.fix.accuracy)+' m':'待更新')+' · '+(age>dt?'定位已过期':'最近定位')+' '+new Date(v.fix.t*1000).toLocaleTimeString()+' · '+Math.max(0,age)+' 秒前<br>预计复查 '+next+' · 移动时可能提前更新<br>移动阈值 '+Math.round(v.filter||20)+' m · '+Math.max(0,v.fix.v*3.6).toFixed(0)+' km/h'+(v.eta>0?'<br>预计到站 '+new Date((v.fix.t+v.eta*60)*1000).toLocaleTimeString():'')
 }
 const stops=[.48,.50,.80,.90];let size=.48,drag=null
-function resize(x){if(!stops.includes(x)||size===x)return;size=x;send('resize',{size})}
+function resize(x){if(!stops.includes(x)||size===x)return;size=x;send('resize',{size,reduce:reducedMotion()})}
 function footer(){
  $('dock').innerHTML=v.ride?'<div class="row"><button id="awake" class="go" onclick="send(\'awake\')">我醒了 · 1/'+(v.rounds||2)+'</button><button class="bad fit" onclick="stopTrip()">结束行程</button></div>':v.recording?'<button class="go" onclick="send(\'finish\')">结束录制</button>':tab==='edit'?'<div class="row"><button onclick="leaveEdit()">取消</button><button class="go" onclick="saveRoute()">保存路线</button></div>':tab==='pick'?'<div class="row"><button onclick="go(\'edit\')">返回</button><button onclick="send(\'center\')">选取中心点</button></div>':nav()
  if(v.ride&&v.passed){$('awake').disabled=true;$('awake').textContent='疑似过站'}

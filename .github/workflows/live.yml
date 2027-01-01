@@ -18,6 +18,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: WakeRide-Live-unsigned
-          path: dist/WakeRide-5.0-Live-unsigned.ipa
+          path: dist/WakeRide-5.1-Live-unsigned.ipa
           if-no-files-found: error
           retention-days: 5

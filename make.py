@@ -194,7 +194,7 @@ msg('center','addNotificationRequest:withCompletionHandler:','snapshot',0);msg('
 emit('LcardEnd:');load('x0','savedResult');save('result');end()
 start('motionEvent');emit('mov x0,x1');save('activity');msg('activity','stationary');branch('moving');js('if(!stopped) stopped=Date.now()');emit('b doneMotion','moving:');js('stopped=0');emit('doneMotion:');end()
 emit('.section __DATA,__data','.p2align 3','desc:','.quad 0,32')
-for name,func in [('searchBlock','found'),('roadBlock','routed'),('block','noop'),('motionBlock','motionEvent')]:
+for name,func in [('searchBlock','found'),('roadBlock','routed'),('block','noop'),('motionBlock','motionEvent'),('sheetBlock','layoutSheet')]:
  emit(name+':','.quad __NSConcreteGlobalBlock','.long 0x10000000,0','.quad '+func+',desc')
 for l in slots.values():emit(l+':','.quad 0')
 emit('.section __TEXT,__cstring,cstring_literals')

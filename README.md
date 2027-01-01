@@ -1,8 +1,8 @@
-# 醒站 5.0 · Windows 自签与云端编译
+# 醒站 5.1 · Windows 自签与云端编译
 本包有两条独立路径。Windows 版已通过本机测试，Live 版尚未在 macOS 编译，也未在 iPhone 自签测试。请保留原有签名身份和数据备份。
 
 ## 1. 不使用 Mac
-直接自签 WakeRide-5.0-Status-unsigned.ipa。系统设置 → 锁屏行程，可选状态通知或关闭，默认 5 分钟并在状态变化时更新。没有新定位或系统挂起时，通知可能停留在旧时间。接收无声快照可能亮屏，请留意时间戳。位置、ETA 和预计复查均为估计。可隐藏路线名。状态通知和真正的实时活动不同，无法常驻灵动岛。普通叫醒通知继续独立运作。系统设置底部已改为通俗的定位说明。
+直接自签 WakeRide-5.1-Status-unsigned.ipa。系统设置 → 锁屏行程，可选状态通知或关闭，默认 5 分钟并在状态变化时更新。没有新定位或系统挂起时，通知可能停留在旧时间。接收无声快照可能亮屏，请留意时间戳。位置、ETA 和预计复查均为估计。可隐藏路线名。状态通知和真正的实时活动不同，无法常驻灵动岛。普通叫醒通知继续独立运作。系统设置底部已改为通俗的定位说明。
 本地重建使用独立 PowerShell 进程执行 build.ps1，依赖 Node、Pillow、Rust 及 rust-lld，路径见脚本。输出在上两级 outputs。
 
 ## 2. 用 GitHub Actions 编译真正的实时活动版本
@@ -15,7 +15,7 @@ git commit -m "Build WakeRide Live"
 git remote add origin https://github.com/你的账号/你的私有仓库.git
 git push -u origin main
 ```
-3. 在仓库 Actions → WakeRide Live → Run workflow 手动运行。工作流不会因推送自动执行。使用 macos-15 标准环境，单次超时 20 分钟。请先确认 GitHub 额度与预算。成功后到 Artifacts 下载 WakeRide-Live-unsigned，解压后取出 WakeRide-5.0-Live-unsigned.ipa。失败时可查看 Generate and build 日志。
+3. 在仓库 Actions → WakeRide Live → Run workflow 手动运行。工作流不会因推送自动执行。使用 macos-15 标准环境，单次超时 20 分钟。请先确认 GitHub 额度与预算。成功后到 Artifacts 下载 WakeRide-Live-unsigned，解压后取出 WakeRide-5.1-Live-unsigned.ipa。失败时可查看 Generate and build 日志。
 4. 自签器须保留 PlugIns/WakeRideLive.appex，为主程序和扩展分别配置可用的标识与描述文件，先签扩展再签主程序。默认 ID 分别为 cn.lxh0626.wakeride 和 cn.lxh0626.wakeride.live。若改主程序 ID，扩展 ID 也要跟随。请勿选择删除插件或扩展。签名工具、账户和系统限制可能影响安装。
 5. 开启系统的实时活动权限。醒站 → 设置 → 系统设置 → 锁屏行程 → 实时活动与灵动岛。从前台启动守护。锁屏及长按灵动岛检查行程状态；结束时卡片应退出。若已手动关闭当前卡片，不会在同一段行程反复启动。若实时活动被禁用或请求失败，将尝试普通状态通知。
 6. 首次真机验收保持清醒，另设系统闹钟。重点检查锁屏时定位、过期标记、二次确认、进入目的地、疑似过站、结束后卡片移除。卡片仅查看，点击返回 App 进行确认；暂未实现锁屏直接操作按钮。没有上传行程数据的推送服务。系统挂起或强退后会停止主动更新。

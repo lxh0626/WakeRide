@@ -99,6 +99,15 @@ with sync_playwright() as pw:
  page.evaluate("receive({...v,ride:false});edit(0);dropPoint(1);undoDrop()")
  assert page.evaluate('d.points.length')==2
  print('Location summary, four stops, quick timer, stable button, stop protection, undo passed')
+ page.evaluate("go('home');use(1)")
+ assert page.evaluate("document.querySelectorAll('main').length===2 && $('root').getAnimations().length===1")
+ page.evaluate("go('routes');edit(0);go('settings');go('home')")
+ page.wait_for_timeout(450)
+ assert page.evaluate("receive({...v});document.querySelectorAll('main').length===1 && !$('root').getAnimations().length")
+ page.emulate_media(reduced_motion='reduce')
+ assert page.evaluate("go('settings');document.querySelectorAll('main').length===1 && !$('root').getAnimations().length")
+ assert page.evaluate("resize(.9);window.last.reduce===true")
+ print('Route animation, rapid navigation, stationary updates and reduced motion passed')
  b.close()
 
 

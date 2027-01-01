@@ -18,6 +18,6 @@ otool -ov "$app/WakeRide" > "$out/objc.txt"
 grep -q WRLiveBridge "$out/objc.txt"
 mkdir -p "$out/Payload" dist
 ditto "$app" "$out/Payload/WakeRide.app"
-dest="$PWD/dist/WakeRide-5.0-Live-unsigned.ipa"
+dest="$PWD/dist/WakeRide-5.1-Live-unsigned.ipa"
 (cd "$out" && /usr/bin/zip -qry "$dest" Payload)
 unzip -tq "$dest"
