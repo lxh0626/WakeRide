@@ -1,0 +1,26 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs')
+let now=1850000000
+const a=vm.createContext({low:false,saved:'',Date:class extends Date{static now(){return now*1000}}})
+vm.runInContext(fs.readFileSync('engine.js','utf8'),a)
+a.act('init')
+let r=a.cfg.lines[0]
+r.name='公司专线';r.target={x:30,y:120}
+function fix(m){Object.assign(a,{lat:30+m/111195,lon:120,stamp:now,velocity:12,acc:5});a.act('fix')}
+a.act('start')
+assert.equal(a.cardEvent().action,2)
+fix(3500);let sample=a.cardEvent()
+assert.match(sample.body,/3.5 km/);assert.equal(a.cardEvent().action,0)
+now+=180;assert.match(a.cardEvent().body,/等待有效定位/)
+a.act('stop');assert.equal(a.cardEvent().action,0)
+a.liveAvailable=true;a.cfg.privateCard=true;a.act('start')
+assert.equal(a.cardEvent().action,1)
+now+=1;fix(3400)
+let data=JSON.parse(a.cardEvent().json)
+assert.equal(data.route,'班车守护');assert.equal(data.speed,43);assert.equal(data.old,false);assert.ok(data.eta>now)
+assert.equal(a.cardEvent().action,0)
+a.act('awake');assert.equal(JSON.parse(a.cardEvent().json).done,1)
+now+=120;assert.equal(JSON.parse(a.cardEvent().json).phase,'请确认清醒')
+now+=60;fix(60);assert.equal(JSON.parse(a.cardEvent().json).phase,'已到站')
+a.act('stop');assert.equal(a.cardEvent().json,'{}')
+a.cfg.cardMode='off';a.act('start');assert.equal(a.cardEvent().action,0)
+console.log('Snapshot / Live lifecycle, privacy, throttling, stale, confirmation, arrival, off passed')

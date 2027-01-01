@@ -1,0 +1,104 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import signals
+Path("signal1-test.wav").write_bytes(signals.wav(1))
+with sync_playwright() as pw:
+ b=pw.chromium.launch(channel='msedge',headless=True)
+ page=b.new_page(viewport={'width':440,'height':459})
+ page.on('pageerror',lambda error: print('ERROR',error))
+ page.add_init_script("""window.onerror=(m,s,l,c)=>console.log(m+' '+l+' '+c);window.webkit={messageHandlers:{ride:{postMessage:m=>window.last=m}}}""")
+ page.on('console',lambda m: print(m.text[:100]));page.goto('about:blank');page.set_content(Path('panel.html').read_text(encoding='utf8'));print(page.title(),page.locator('body').inner_text()[:80])
+ print(page.evaluate("[typeof receive,document.scripts.length,document.scripts[0]?.textContent.length,typeof send,typeof window.webkit]"));page.wait_for_timeout(200)
+ page.evaluate("""receive({cfg:{i:0,lines:[{name:'早班车',points:[{x:30,y:120,n:'家'},{x:30.1,y:120,n:'公司'}],target:{x:30.1,y:120,n:'公司'}},{}]},ride:false,recording:false})""")
+ for h in [459,478,765,860]:
+  page.set_viewport_size({'width':440,'height':h})
+  for t in ['home','settings','system','sounds','routes']:
+   page.evaluate("go('"+t+"')")
+   box=page.locator('#dock').bounding_box()
+   page.evaluate("document.querySelector('main').scrollTop=5000")
+   assert page.locator('#dock').bounding_box()==box and box['y']+box['height']<=h+1
+   assert page.evaluate("document.querySelector('main').scrollWidth")<=440
+ page.evaluate("go('home')");page.set_viewport_size({'width':440,'height':459})
+ page.screenshot(path='panel.png')
+ page.locator('#grip').click()
+ assert page.evaluate('window.last.type')=='resize'
+ page.evaluate("go('settings')")
+ page.locator('#rounds').focus()
+ page.keyboard.press('End')
+ assert page.evaluate('window.last.cfg.lines[0].rounds')==6
+ page.keyboard.press('Home')
+ assert page.evaluate('window.last.cfg.lines[0].once')
+ assert page.get_by_role('switch',name='多次清醒确认').count()==0
+ assert not page.locator('#roundDetails').is_visible()
+ page.locator('#rounds').press('ArrowRight')
+ assert page.locator('#roundDetails').is_visible()
+ assert page.locator('#rounds').is_visible()
+ page.evaluate("saveRounds(6);go('system');demoStart()")
+ for i in range(6):
+  page.locator('main button.go').click()
+  assert page.evaluate('demo.done')==i+1
+  if i<5:page.evaluate("demoNext('check')")
+ assert page.evaluate('demo.stage')=='near'
+ page.evaluate("go('settings');demoStart();demoNext('urgent');demoAck()")
+ assert page.evaluate('demo.done')==1
+ page.evaluate("demoNext('pass')")
+ assert page.evaluate("demo.stage")=='pass'
+ page.evaluate("go('sounds')")
+ page.locator('#wav').set_input_files('signal1-test.wav')
+ page.locator('#saveSound').wait_for(timeout=4000)
+ page.locator('#title').fill('专用叫醒声')
+ assert page.locator('#saveSound').inner_text()=='保存到共享库'
+ assert page.locator('#saveSound').evaluate('(b)=>getComputedStyle(b).backgroundColor!==getComputedStyle(b).color')
+ page.screenshot(path='import.png')
+ page.locator('#saveSound').click()
+ assert page.evaluate('window.last.slot')==16
+ print('Layout, grip, WAV conversion passed')
+ page.evaluate("go('settings')")
+ page.set_viewport_size({'width':440,'height':765})
+ page.screenshot(path='route.png')
+ page.get_by_role('switch',name='提前叫醒').click()
+ assert page.locator('#f_tune').count()==0
+ page.get_by_role('switch',name='提前叫醒').click()
+ assert page.locator('#f_tune').count()==1
+ page.get_by_text('系统设置',exact=True).click()
+ page.screenshot(path='sys.png')
+ page.locator('#f_far').select_option('5')
+ assert page.evaluate('window.last.cfg.location.far')==5
+ page.evaluate("go('home');window.moves=[];window.webkit.messageHandlers.ride.postMessage=m=>{if(m.type==='resize')moves.push(m.size)};void 0")
+ for i,delta in enumerate([-42,-45,-45,45,45,45]):
+  page.mouse.move(220,12)
+  page.mouse.down()
+  page.mouse.move(220,12+delta,steps=8)
+  assert page.evaluate('moves.length')==i
+  page.mouse.up()
+ assert page.evaluate('moves')==[.5,.8,.9,.8,.5,.48]
+ page.evaluate("window.webkit.messageHandlers.ride.postMessage=m=>window.last=m;go('system')")
+ page.locator('#f_meters').select_option('200')
+ page.locator('#f_seconds').select_option('30')
+ page.locator('#f_near').select_option('1500')
+ page.locator('#f_fine').select_option('10')
+ page.locator('#f_check').select_option('15')
+ summary=page.locator('#ruleSummary').inner_text()
+ assert all(k in summary for k in ['5 公里','200 米','30 秒','1500 米','10 米','15 秒'])
+ page.locator('#ruleSummary').scroll_into_view_if_needed()
+ page.screenshot(path='logic.png')
+ page.evaluate("go('home')")
+ page.locator('#quickTimer').select_option('15')
+ page.get_by_text('开始守护',exact=True).click()
+ assert page.evaluate("window.last.minutes")==15
+ page.evaluate("receive({...v,ride:true,fix:{x:30,y:121,t:Date.now()/1000,v:10},left:1250,eta:4,done:0,rounds:3,message:'已开始守护'})")
+ page.evaluate("window.prevButton=document.getElementById('awake');receive({...v,left:1100})")
+ assert page.evaluate("window.prevButton===document.getElementById('awake')")
+ page.set_viewport_size({'width':440,'height':459});page.screenshot(path='ride.png')
+ page.get_by_text('结束行程',exact=True).click()
+ page.locator('#confirmBox button').first.click()
+ assert page.evaluate("window.last.type")!='stop'
+ page.locator('#dock .bad').click()
+ page.locator('#askYes').click()
+ assert page.evaluate("window.last.type")=='stop'
+ page.evaluate("receive({...v,ride:false});edit(0);dropPoint(1);undoDrop()")
+ assert page.evaluate('d.points.length')==2
+ print('Location summary, four stops, quick timer, stable button, stop protection, undo passed')
+ b.close()
+
+

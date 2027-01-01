@@ -1,0 +1,430 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline'">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;color:#17353b;font:14px -apple-system,"PingFang SC",sans-serif}button,input,select{font:inherit;border:0;color:inherit;min-height:39px;border-radius:13px;padding:9px 12px;background:#f0f5f5;max-width:100%}button{font-weight:550}button:active{opacity:.6}input{font-size:16px;width:100%;min-width:0}main{padding:0 18px 42px}.bar{width:36px;height:4px;border-radius:9px;background:#d9e4e4;margin:9px auto 12px}.row,nav{display:flex;align-items:center;gap:8px;margin:9px 0}.row>*{flex:1;min-width:0}.row>.fit{flex:none}.tab{background:#f0f4f5;border-radius:15px;padding:3px;display:flex}.tab button{flex:1;min-height:32px;padding:5px}.sel{background:#183f3e;color:white}.green{color:#087c6b;background:#e8f6f2}.go{background:#078471;color:white;min-height:50px;font-size:17px;border-radius:17px;width:100%;box-shadow:0 5px 10px #07847120}.bad{background:#fff1ef;color:#c44841}small,.hint{display:block;color:#74888f;font-size:12px;line-height:1.6;font-weight:400}h2{margin:3px 0;font-size:23px;letter-spacing:-.6px;overflow-wrap:anywhere}b{font-weight:650}.ey{color:#078471;font-size:12px;letter-spacing:1px;font-weight:650}.info{display:flex;text-align:left;align-items:center;width:100%;gap:11px;padding:12px;margin:12px 0}.icon{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:#dcf0ea;color:#087e70}.grow{flex:1}.stats{display:flex;gap:14px;margin:14px 0}.stats div{flex:1}.stats div+div{border-left:1px solid #e3ebeb;padding-left:12px}.stats b{font-size:19px}.line{border-bottom:1px solid #edf1f1;padding:6px 0;margin:0;display:flex;align-items:center;gap:5px}.line button{background:white;padding:7px 5px}.line .grow{text-align:left;overflow-wrap:anywhere}.line select{max-width:48%;font-size:14px}.num{background:#eaf1ff;color:#3575d5;border-radius:10px;padding:5px 8px}.num:first-child{font-size:12px}nav{border-top:1px solid #e5ecec;padding-top:6px}nav button{flex:1;background:white;font-size:12px;color:#75878e}nav svg{display:block;margin:0 auto 3px}.active{color:#087e70}#toast{position:fixed;bottom:24px;background:#173a39;color:white;border-radius:12px;padding:10px 14px;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;pointer-events:none;z-index:9}#toast:empty{display:none}.card{padding:13px;background:#f3f7f7;border-radius:18px;margin:12px 0}.card button{background:white}.card h2{font-size:18px}.hint{margin:8px 0}.danger{color:#d25044}progress{accent-color:#078471;width:100%}svg{vertical-align:middle}button:disabled{opacity:.4}
+
+html,body{height:100%;overflow:hidden}body{display:flex;flex-direction:column}
+#grip{padding:10px 0 12px;touch-action:none;flex:none}#grip .bar{margin:0 auto;width:48px;height:5px;background:#b9c9c8}
+main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 18px 16px;overflow-anchor:none}
+#dock{flex:none;border-top:1px solid #e0eae8;padding:5px 15px max(30px,env(safe-area-inset-bottom));background:white}
+#dock nav,#dock .row{margin:0;padding:0;border:0}#dock button{min-height:46px}
+#toast{bottom:88px;white-space:normal;text-align:center;max-width:90%}
+#root nav{display:none}.line select{font-size:16px}.line .grow{min-width:0}
+
+.card button.go,#saveSound{background:#087f70;color:#fff;-webkit-text-fill-color:#fff;margin-top:10px}
+#saveSound:disabled{opacity:.8}.subnav{margin:12px 0}.subnav button{min-height:37px}.scope,.fieldRow,.flip{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.scope{padding:5px 3px}.scope b{font-size:17px}.scope div{min-width:0;overflow-wrap:anywhere}
+.pref{margin:12px 0;background:#f5f8f8;border:1px solid #eaf0ef;border-radius:19px;padding:15px}
+.pref>small{margin:5px 0 3px}.pref b,.flip b{font-size:16px}.pref .card{padding:0;margin:14px 0;background:none}
+.flip{width:100%;background:none;padding:0;min-height:34px}.flip span{width:44px;height:26px;background:#c2cccf;border-radius:20px;display:flex;align-items:center;padding:3px}
+.flip span:before{content:'';width:20px;height:20px;background:white;border-radius:50%;box-shadow:0 1px 3px #0002}
+.flip[aria-checked=true] span{background:#088471;justify-content:flex-end}
+.fieldRow{padding-top:9px;margin-top:9px;border-top:1px solid #e1e9e8}.fieldRow select,.pref .line select,.pref .info{background:#fff;color:#096e64;font-weight:600}
+.pref h4{margin:18px 0 5px;color:#08786b}.reset{background:white;color:#08786b;margin-top:14px;width:100%}
+#grip:active .bar{background:#087f70}
+
+#chips{display:flex;overflow-x:auto;gap:6px;scrollbar-width:none}#chips button{white-space:nowrap;flex:none}#chips button[aria-pressed=true]{background:#143f3b;color:white}
+#root h2{overflow-wrap:anywhere}.quick{font-weight:600;padding:0 3px;margin:11px 0 15px}.quick select{font-size:16px}
+.summary,.banner{background:#eaf7f3;color:#155749;padding:15px;border-radius:17px;line-height:1.55}.summary p{margin:8px 0;font-size:14px}.summary small,.banner small{color:#47756e}.banner .danger{color:#ac442c}.tag{background:#def4ee;color:#076654;padding:7px 11px;border-radius:20px;font-size:12px}.tag.bad{background:#ffede8;color:#ba4027}
+.trip{margin:12px 0;gap:6px}.trip b{font-size:clamp(16px,4.6vw,22px);white-space:nowrap}.trip div+div{padding-left:8px}
+details{padding:12px;border:1px solid #e1ebeb;border-radius:16px}summary{font-weight:600;color:#327068;cursor:pointer}#tele{font-size:13px;line-height:1.65}
+dialog{width:88%;max-width:390px;background:white;border:none;border-radius:22px;padding:20px;color:#17353b}dialog::backdrop{background:#0e2e375e}dialog p{line-height:1.6;color:#567178}dialog button{min-height:45px}
+#dock .bad{font-size:14px}.line button{min-width:34px;min-height:42px}#roundDetails[hidden]{display:none}#root .pref .card{margin-top:0}
+</style>
+<div id="grip"><div class="bar"></div></div><main id="root">正在载入路线…</main><footer id="dock"></footer><div id="toast"></div>
+<dialog id="confirmBox"><h2 id="askTitle"></h2><p id="askText"></p><div class="row"><button autofocus onclick="$('confirmBox').close()">取消</button><button class="bad" id="askYes"></button></div></dialog><script>
+const $=id=>document.getElementById(id),clone=a=>JSON.parse(JSON.stringify(a)),send=(type,data={})=>window.webkit.messageHandlers.ride.postMessage({type,...data}),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+let parentRoute=null,tailMode=false,uploadKey=null;let v,c,tab='home',d,idx,choose,query=[],planning=null,timer,planTimer,previous='',lastCount=0
+const line=()=>c.lines[c.i],name=(r,i)=>r.name||(i===0?'上班班车':i===1?'下班班车':'班车路线'),pts=r=>r.points||[],end=r=>r.target||pts(r).at(-1)
+function toast(s){$('toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',2600)}
+function icon(i){return '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+['M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15M15 6v15','M8 6h9a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h9M8 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0','M3 6h6m5 0h7M3 18h11m5 0h2M9 3v6h5V3zM14 15v6h5v-6z','M6 9a6 6 0 0 1 12 0c0 7 3 6 3 9H3c0-3 3-2 3-9M10 21h4','M12 2L3 6v6q0 6 9 10 9-4 9-10V6ZM8 12l3 3 5-6'][i]+'"/></svg>'}
+function receive(data){
+ let first=!v,changed=first||v.ride!==data.ride||v.recording!==data.recording
+ v=data;c=data.cfg
+ if(changed){oneTrip=null;$('root').scrollTop=0;tab=v.ride?'ride':v.recording?'record':'home';paint();draw(line(),true);return}
+ if(tab==='record'||tab==='ride'){if(tab==='ride'||v.recording)paint();if(v.last&&v.track!==lastCount){lastCount=v.track;if(tab==='record')focusPoints([v.last])}}
+ if(tab==='home'&&$('location'))$('location').textContent=v.detail
+ if(previous!==v.message&&!first&&tab!=='ride')toast(v.message)
+ previous=v.message
+}
+function focusPoints(p){
+ if(!p.length)return
+ let a=p.map(k=>k.x),b=p.map(k=>k.y),x=(Math.max(...a)+Math.min(...a))/2,y=(Math.max(...b)+Math.min(...b))/2
+ send('focus',{x,y,dx:Math.min(160,Math.max(.008,(Math.max(...a)-Math.min(...a))*1.65)),dy:Math.min(340,Math.max(.008,(Math.max(...b)-Math.min(...b))*1.5))})
+}
+function draw(r,fit=false,blank=false){
+ let p=pts(r).slice();if(!p.length&&r.target)p.push(r.target)
+ let t=r===d?p.length>1?p.at(-1):null:end(r),path=r.path||p
+ let points=p.map((a,i)=>({...a,n:(i===0&&p.length>1?'起点 · ':i===p.length-1?'终点 · ':i+' · ')+a.n}))
+ if(r.beyond&&!r.tail)points.push({...r.beyond,n:'过站方向'})
+ let tail=r.tail?.path||r.tail?.points||(r.beyond&&t?[t,r.beyond]:[])
+ if(tail.length>1)points.push({...tail.at(-1),n:'过站段终点'})
+ let o={tail:tail.slice(0,2000),points:points.slice(0,100),line:blank?[]:path.slice(0,2000),radius:(r.tune||2)*1000}
+ if(t)o.target=t
+ send('draw',o);if(fit)focusPoints([...(path.length?path:points),...tail])
+}
+function commit(){send('cfg',{cfg:c})}
+function go(t){
+ if(sim){clearInterval(sim);sim=null}
+ demo=null
+ if(planning)return toast('正在规划路线')
+ $('root').scrollTop=0;tab=t;if(t==='settings'||t==='sounds'||t==='system')resize(.8);else if(t==='home'||t==='pick')resize(.48);send('pin',{hide:t!=='pick'});paint();scrollTo(0,0)
+ if(t==='home')draw(line(),true)
+}
+function nav(){return '<nav>'+['home','routes','settings'].map((k,i)=>'<button class="'+((tab===k||k==='settings'&&['system','sounds','practice'].includes(tab))?'active':'')+'" onclick="go(\''+k+'\')">'+icon(i)+['守护','我的路线','设置'][i]+'</button>').join('')+'</nav>'}
+function use(i){oneTrip=null;c.i=i;commit();go('home')}
+function dist(p){let n=0;for(let i=1;i<p.length;i++){let a=p[i-1],b=p[i];n+=111.195*Math.hypot(a.x-b.x,(a.y-b.y)*Math.cos(a.x*Math.PI/180))}return n}
+function splitHeader(system){
+ return `<div class="row"><h2>设置</h2><button class="fit green" onclick="go('home')">完成</button></div>
+ <div class="tab subnav"><button class="${system?'':'sel'}" onclick="go('settings')">路线设置</button><button class="${system?'sel':''}" onclick="go('system')">系统设置</button></div>`
+}
+function sw(key,title,neg=false){
+ let on=neg?!line()[key]:!!line()[key]
+ return `<button class="flip" role="switch" aria-checked="${on}" onclick="setting('${key}',!line()['${key}'])"><b>${title}</b><span></span></button>`
+}
+function field(key,label,vals,fallback,unit,sys=false){
+ let value=(sys?c.location:line())?.[key]??fallback
+ return `<label class="fieldRow"><span>${label}</span><select id="f_${key}" onchange="${sys?'setRule':'setting'}('${key}',+this.value)">${vals.map(n=>`<option value="${n}" ${value===n?'selected':''}>${n?n+unit:'关闭'}</option>`).join('')}</select></label>`
+}
+function section(title,sub,content=''){
+ return `<section class="pref">${title}${sub?'<small>'+sub+'</small>':''}${content}</section>`
+}
+function routePrefs(r){
+ return splitHeader(false)+`<div class="scope"><div><small>仅配置当前路线</small><b>${esc(name(r,c.i))}</b></div><button onclick="go('routes')">切换路线 ›</button></div>`+
+ section(sw('noWake','提前叫醒',true),'距离或时间，任一条件先满足就提醒一次。',r.noWake?'':field('tune','距下车点直线距离',[.5,1,1.5,2,3,5],2,' 公里')+field('lead','预计剩余时间',[3,5,8,10,15,20],5,' 分钟'))+
+ section('','',slider(r)+'<div id="roundDetails" '+(count(r)===1?'hidden':'')+'>'+field('gap','确认间隔',[1,2,3,5],2,' 分钟')+field('grace','未回应加强间隔',[30,60,120,180],60,' 秒')+'</div>')+
+ section(sw('noNear','即将到站',true),'优先按路线剩余距离计算。',r.noNear?'':field('close','提前提醒距离',[100,200,300,400,500,600,800,1000],500,' 米'))+
+ section(sw('noArrival','已经到站',true),'进入下车点周围的范围时提醒。',r.noArrival?'':field('arrival','到站半径',[30,50,80,100,150,200],80,' 米'))+
+ section(sw('noOver','过站预警',true),'清醒确认后仍生效。可在编辑路线时绘制过站段。')+
+ section(sw('punch','公司打卡提醒'),'进入下车点周围 2 公里时提醒，不会自动打卡。')+
+ section('<b>备用倒计时</b>','从开始守护时计时。',field('timer','倒计时时长',[0,5,10,15,20,25,30,35,40,45,50,60],0,' 分钟'))+
+ section(sw('eco','激进省电'),'仅对这条路线放宽远程移动阈值。临近下车点后恢复精细定位。')+
+ section(sw('noResume','暂停后请求恢复播放',true),'仅影响本路线的暂停模式。')+
+ section('<b>分阶段声音与媒体</b>','音频从系统设置的共享库中选择。点右侧切换正常、压低或暂停。',soundOptions(r))+
+ section('<b>最近一次行程</b>','提醒计划不代表系统已实际播放。',logs())
+}
+function setRule(k,val){c.location={...c.location,[k]:val};commit();paint()}
+function resetRules(){c.location={};commit();paint();toast('已恢复定位默认值')}
+function cardPrefs(){
+ let mode=c.cardMode||(v.liveAvailable?'live':'notice')
+ if(mode==='live'&&!v.liveAvailable)mode='notice'
+ return section('<b>锁屏行程</b>',v.liveAvailable?'实时活动由系统管理，请在 iPhone 设置中允许。':'当前安装包支持普通状态通知。灵动岛需要安装含实时活动扩展的版本。',
+ `<label class="fieldRow">显示方式<select onchange="c.cardMode=this.value;commit();paint()">${(v.liveAvailable?[['live','实时活动与灵动岛']]:[]).concat([['notice','状态通知'],['off','关闭']]).map(([k,t])=>'<option value="'+k+'" '+(k===mode?'selected':'')+'>'+t+'</option>').join('')}</select></label>
+ ${mode==='notice'?'<small>守护时按行程变化发送无声快照，可能亮屏。请留意更新时间，通知不会自动倒数。关闭此项不影响叫醒。</small>'+['<label class="fieldRow">定期更新<select onchange="c.statusGap=+this.value;commit()">',...[60,180,300,600].map(t=>'<option value="'+t+'" '+((c.statusGap||300)===t?'selected':'')+'>'+t/60+' 分钟</option>'),'</select></label>'].join(''):''}
+ ${mode==='off'?'':'<button class="flip" role="switch" aria-checked="'+!!c.privateCard+'" onclick="c.privateCard=!c.privateCard;commit();paint()"><b>隐藏路线名称</b><span></span></button>'}`)
+}
+function systemPrefs(){
+ let q=c.location||{},far=q.far||8,near=q.near||900
+ return splitHeader(true)+`<p class="hint">这里的资源与定位规则供全部路线共用。每条路线的提醒开关和选声仍各自保存。</p>
+ <button class="info green" onclick="go('sounds')"><span class="grow">共享音频库<small>导入、命名、管理 · ${library().length} 个自选声音</small></span>›</button>`+
+ cardPrefs()+
+ section('<b>定位规则</b>','按距下车点的直线距离切换。移动阈值越小，通常更新越密。复查时间仅在程序有机会运行时生效，不保证定时定位。',
+ '<h4>远程 · '+far+' 公里以外</h4>'+
+ field('far','远程起点',[3,5,8,10,15,20],8,' 公里',true)+
+ field('meters','移动阈值上限',[50,100,200,300,400,600,800,1000],600,' 米',true)+
+ field('seconds','最长复查间隔',[30,60,90,120,180,240,300],180,' 秒',true)+
+ '<small>接近叫醒条件时自动加密。激进省电或系统低电量时，远程移动上限最多翻倍至 1200 米。</small>'+
+ '<h4>途中 · 自动调整</h4><small>根据距提醒范围的余量逐步提高精度，移动阈值不超过 300 米，每 45～90 秒尝试复查。</small>'+
+ '<h4>临站 · '+near+' 米以内</h4>'+
+ field('near','进入精细定位',[500,800,900,1000,1500,2000],900,' 米',true)+
+ field('fine','移动阈值',[5,10,15,20],5,' 米',true)+
+ field('check','复查间隔',[10,15,20,30,45],30,' 秒',true)+
+ '<button class="reset" onclick="resetRules()">恢复定位默认值</button>')+
+ section('<b>演练与测试</b>','使用「'+esc(name(line(),c.i))+'」的声音和媒体配置。演练会发出真实通知，不记录为出行。测试前请允许通知。',
+ `<button class="info green" onclick="demoStart()">演练清醒确认与过站提醒　›</button><div id="sim" class="hint"></div><button class="info" onclick="simulate()">按阶段试听 / 停止</button><button class="info" onclick="send('test')">8 秒锁屏通知测试</button><small>点测试后立即锁屏，检查是否有声音。静音和专注模式可能影响提醒。</small>`)+
+ section('<b>使用说明</b>','上下滑动手柄，松手切换一档；轻点循环切换。停止行程才会取消所有行程提醒。路线和最近轨迹保存在本机，地点搜索和道路规划需要网络。')+ruleSummary()
+}
+
+let oneTrip=null,editingFrom='home',beforeEdit='',beforeTail='',undoPoint=null
+function ruleSummary(){
+ const q=c.location||{},far=q.far||8,near=q.near||900,m=q.meters||600,e=Math.min(m*2,1200),sec=q.seconds||180,cap=line().eco?e:m
+ const review=Math.min(sec,Math.max(30,cap/3))
+ return `<section class="summary" id="ruleSummary" aria-live="polite"><b>这趟车会怎样定位？</b><p>简单来说，离目的地越远，定位次数越少，越省电；离目的地越近，定位越频繁，方便及时提醒你。</p>
+ <p><b>离下车点还有 ${far} 公里或更远</b><br>班车最多每开 ${cap} 米，醒站就会尝试更新位置。遇到堵车，或一直没收到新位置，最多约 ${Math.ceil(review)} 秒就会尝试再查一次。</p>
+ <p><b>从 ${far} 公里到 ${near} 米</b><br>班车每开 15～300 米就会尝试更新一次，越近查得越勤。如果位置没更新，约 45～90 秒会再查一次。</p>
+ <p><b>最后 ${near} 米</b><br>班车每开约 ${q.fine||5} 米就请求一次新位置。${q.check||30} 秒还没有更新，也会主动尝试定位，尽量避免错过站点。</p>
+ <p><b>激进省电或手机开启低电量模式时</b><br>离下车点至少 ${far} 公里时，原本最多每 ${m} 米查一次，会放宽到最多每 ${e} 米查一次。${line().eco?'这条路线已开启激进省电。':''}</p>
+ <small>车在开，主要看走了多远；位置没更新，再看等了多久。${sec>Math.ceil(review)?'你设置的远程上限是 '+sec+' 秒，按当前距离设置可能提前复查。':''}实际更新时间还受 iOS 调度和信号影响。</small></section>`
+}
+function quickHome(r,p,t){
+ const mins=oneTrip??r.timer??0
+ return `<div class="row"><div id="chips">${c.lines.map((q,i)=>`<button aria-pressed="${i===c.i}" onclick="use(${i})">${i===0?'☀ 上班':i===1?'☾ 下班':esc(name(q,i))}</button>`).join('')}</div><button class="fit green" onclick="send('follow')">◎ 定位</button></div>
+ <div class="row"><div><div class="ey">${esc(name(r,c.i))}</div><h2>${esc(t?.n||(t?'已保存的下车点':'设置你的通勤路线'))}</h2><small>${p.length>1?esc(p[0].n)+' 出发 · '+(r.meters?r.meters/1000:dist(r.path||p)).toFixed(1)+' km · '+(p.length-2)+' 个途经点':'可先选点，或只用倒计时'}</small></div><button class="fit" onclick="edit(c.i)">${t?'编辑路线':'地图选点'}</button></div>
+ <button class="info" onclick="go('settings')"><span class="icon">${icon(3)}</span><span class="grow">${r.noWake?'提前叫醒已关闭':'提前 '+(r.tune||2)+' 公里或 '+(r.lead||5)+' 分钟'}<small>${count(r)===1?'仅确认一次':count(r)+' 次确认 · 间隔 '+(r.gap||2)+' 分钟'}${r.noOver?'':' · 过站预警'}</small></span>›</button>
+ <label class="row quick"><span>本次倒计时<small>不改路线默认值</small></span><select class="fit" id="quickTimer" onchange="oneTrip=+this.value;paint()">${[0,5,10,15,20,25,30,35,40,45,50,60].map(n=>'<option value="'+n+'" '+(n===mins?'selected':'')+'>'+(n?n+' 分钟':'关闭')+(n===(r.timer||0)?' · 默认':'')+'</option>').join('')}</select></label>
+ <button class="go" onclick="${t||mins?'launchTrip()':'edit(c.i)'}">${icon(4)}　${t?'开始守护':mins?'仅启动倒计时':'创建第一条路线'}</button>`
+}
+function launchTrip(){send('start',{minutes:oneTrip??line().timer??0})}
+function rideView(r){
+ let now=Date.now()/1000
+ let eta=v.eta>0&&v.fix?new Date((v.fix.t+60*v.eta)*1000).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false}):'—'
+ let meters=v.left,remaining=meters==null?'定位中':meters<1000?Math.round(meters)+' 米':(meters/1000).toFixed(2)+' km'
+ let phase=v.passed?'疑似过站':v.arrived?'已到下车点':v.close?'即将到站':v.confirmed?'清醒已确认':'正在守护'
+ return `<div class="row"><div><div class="ey">${esc(name(r,c.i))}</div><h2>${esc(r.target?.n||(r.target?'下车点':'定时叫醒'))}</h2></div><b class="fit tag ${v.passed?'bad':''}">${phase}</b></div>
+ ${r.target?`<div class="stats trip"><div><b>${remaining}</b><small>预计剩余</small></div><div><b>${eta}</b><small>预计到站</small></div><div><b>${v.done||0} / ${v.rounds}</b><small>清醒确认</small></div></div>`:''}
+ <div class="banner"><b id="nextEvent">${esc(v.message)}</b><small id="fresh"></small></div>
+ <div class="row"><button onclick="send('follow')">◎ 跟随位置</button><button onclick="draw(line(),true)">查看全程</button></div>
+ <details ${$('diag')?.open?'open':''} id="diag"><summary>定位详情与提醒记录</summary><p id="tele">${telemetry()}</p><small>${esc(v.detail)} ${esc(v.reason)} ${esc(v.mediaLog)}</small>${logs()}</details>`
+}
+function updateRide(){
+ if(!v?.ride||!$('fresh'))return
+ let now=Date.now()/1000,age=v.fix?Math.max(0,Math.floor(now-v.fix.t)):null
+ let stale=age===null||age>(v.recheck||45)
+ $('fresh').textContent=!line().target?'仅按时间提醒':age===null?'等待有效定位':(stale?'定位可能已过期 · ':'位置更新于 ')+age+' 秒前'
+ $('fresh').className=stale?'danger':''
+ let msg=v.message
+ if(v.passed)msg='请立即确认当前位置'
+ else if(v.arrived&&!line().noArrival)msg='请带好随身物品，准备下车'
+ else if(v.close&&!line().noNear)msg='即将到站，请准备下车'
+ else if(v.checkAt)msg=now>=v.checkAt?'请点击下方按钮，确认仍清醒':'下次确认 '+new Date(v.checkAt*1000).toLocaleTimeString()
+ else if(!v.awake&&!v.warning&&v.due)msg=now>=v.due?'定时提醒已到，请确认清醒':'备用倒计时 · '+Math.ceil((v.due-now)/60)+' 分钟内'
+ $('nextEvent').textContent=msg
+}
+function protect(title,text,done){
+ const box=$('confirmBox')
+ $('askTitle').textContent=title;$('askText').textContent=text;$('askYes').textContent=title
+ $('askYes').onclick=()=>{box.close();done()}
+ box.showModal()
+}
+function stopTrip(){protect('结束行程','结束后会停止定位，并取消本次行程的全部提醒。',()=>send('stop'))}
+function leaveEdit(){if(planning)return toast('请等待规划完成');
+ if(JSON.stringify(d)===(tailMode?beforeTail:beforeEdit))return backEdit()
+ protect('放弃修改','尚未保存的路线修改会丢失。',backEdit)
+}
+function dropPoint(i){undoPoint=clone(d);d.points.splice(i,1);dirty()}
+function undoDrop(){if(!undoPoint)return;d=undoPoint;undoPoint=null;paint();draw(d,true)}
+
+function paint(){
+ let r=line(),p=pts(r),t=end(r),html='',s=esc
+ if(tab==='home')html=quickHome(r,p,t)
+ if(tab==='routes')html=`<div class="row"><h2>我的路线</h2><button class="fit green" onclick="edit(-1)">＋ 新建</button></div><button class="go" onclick="send('record')">●　录制实际班车轨迹</button><small>记录至「${s(name(r,c.i))}」，再次录制将替换上次轨迹。</small>${c.lines.map((q,i)=>`<div class="card"><div class="ey">${c.i===i?'当前使用':i===0?'上班':i===1?'下班':'自定义'}</div><h2>${s(name(q,i))}</h2><small>${s(pts(q)[0]?.n||'未设置起点')} → ${s(q.target?.n||(q.target?'已选终点':'未设置终点'))}</small><div class="row"><button onclick="use(${i})">使用</button><button onclick="edit(${i})">编辑</button><button onclick="reverse(${i})">返程</button>${i>1?`<button class="danger" onclick="removeRoute(${i})">删除</button>`:''}</div>${q.history?`<button onclick="historyView(${i})">回看上次轨迹 · ${q.history.length} 点</button>`:''}</div>`).join('')}${nav()}`
+ if(tab==='sounds')html=soundPage()
+ if(tab==='settings')html=routePrefs(r)
+ if(tab==='system')html=systemPrefs()
+ if(tab==='edit')html=editHtml()
+ if(tab==='pick')html=pickHtml()
+ if(tab==='record')html=`<div class="ey">${v.ride?'● 正在守护':'● 轨迹录制中'}　${s(name(r,c.i))}</div><h2 class="${v.passed?'danger':''}">${v.ride?s(v.status):v.track+' 个轨迹点'}</h2><small>剩余距离和到达时间均为估算</small><div class="card"><b>${s(v.message)}</b><small>${s(v.detail)}</small><small>${s(v.reason||'')}</small>${v.ride&&v.due&&!v.awake&&!v.warning?'<small>备用提醒 '+new Date(v.due*1000).toLocaleTimeString()+'</small>':''}</div><div class="row"><button onclick="send('follow')">◎ 跟随位置</button><button onclick="draw(line(),true)">全程</button></div><div class="card"><small id="tele">${telemetry()}</small><small>${esc(v.mediaLog)}</small></div>${v.ride?logs():''}`
+ if(tab==='ride')html=rideView(r)
+ let scroll=$('root').scrollTop
+ $('root').innerHTML=html;$('root').scrollTop=scroll
+ if(tab==='home'&&$('chips')?.querySelector){let chips=$('chips'),selectedChip=chips.querySelector('[aria-pressed=true]');if(selectedChip)chips.scrollLeft=Math.max(0,selectedChip.offsetLeft-chips.offsetLeft-10)}
+ if(tab!=='ride'||!$('awake')||!$('awake').isConnected)footer()
+ if(tab==='ride'&&v.passed){$('awake').disabled=true;$('awake').textContent='疑似过站'}
+ refreshCheck();updateRide()
+}
+function setting(k,value){if(k==='timer')oneTrip=null;if((k==='close'&&value<=(line().arrival||80))||(k==='arrival'&&value>=(line().close||500))){paint();return toast('即将到站距离需大于到站范围')} line()[k]=value;commit();paint();if(k==='tune')draw(line())}
+function removeRoute(i){$('root').innerHTML='<h2>删除这条路线？</h2><p>路线和最近轨迹将一并删除。</p><div class="row"><button onclick="paint()">取消</button><button class="bad" id="yes">确认删除</button></div>';$('yes').onclick=()=>erase(i)}
+function erase(i){c.lines.splice(i,1);if(c.i>=i)c.i=Math.max(0,c.i-1);commit();paint();draw(line(),true)}
+function reverse(i){edit(i);idx=-1;d.name+=' · 返程';d.points.reverse();delete d.history;delete d.tail;delete d.beyond;d.punch=false;dirty();toast('请确认返程道路并保存')}
+function edit(i){editingFrom=tab==='routes'?'routes':'home';undoPoint=null;tailMode=false;parentRoute=null;
+ idx=i;d=i<0?{name:'新班车路线',points:[]}:clone(c.lines[i]);d.name=name(d,i);d.points=d.points||[]
+ if(!d.points.length&&d.target){d.points=[{...d.target,n:'原下车点'}];d.legacy=true}
+ beforeEdit=JSON.stringify(d);go('edit');draw(d,true)
+}
+function dirty(){if(d.tail&&dist([d.tail.points[0],d.points.at(-1)||d.tail.points[0]])>.002){delete d.tail;delete d.beyond;toast('下车点已变更，请重画过站段')}if(d.points.length!==1)delete d.legacy;delete d.path;delete d.meters;delete d.target;go('edit');draw(d)}
+function editHtml(){
+ let p=d.points
+ if(planning)return '<h2>正在规划驾车路线</h2><p>第 '+(planning.i+1)+' 段，共 '+(p.length-1)+' 段</p><progress value="'+planning.i+'" max="'+(p.length-1)+'"></progress>'
+ return `<div class="row"><input aria-label="路线名称" value="${esc(d.name)}" maxlength="20" oninput="d.name=this.value">${undoPoint?'<button class="fit green" onclick="undoDrop()">撤销删除</button>':''}</div><small>${tailMode?'从下车点开始，沿班车继续行驶的方向，添加下一站及中间转弯点。':'长按地图添加站点，点击站名重新选点。上下箭头调整顺序。'}</small>
+ ${p.map((q,i)=>`<div class="line"><span class="num">${i===0?'起':i===p.length-1?'终':i}</span><button class="grow" onclick="pick(${i},true)">${esc(q.n)}</button>${i?'<button onclick="move('+i+',-1)">↑</button>':''}${i<p.length-1?'<button onclick="move('+i+',1)">↓</button>':''}<button aria-label="删除站点" onclick="dropPoint(${i})">×</button></div>`).join('')}
+ <div class="row"><button class="green" onclick="pick()">＋ ${p.length===0?'上车点':p.length===1?(d.legacy?'上车点':'下车点'):'途经点'}</button><button onclick="d.points.reverse();delete d.beyond;dirty()">⇅ 反转</button></div>
+ ${p.length>1?`<button class="go" onclick="plan()">沿道路规划 · ${p.length-1} 段</button><div class="hint">${d.meters?'驾车里程 '+(d.meters/1000).toFixed(1)+' km':d.path?'已使用录制轨迹':'当前为站点直连，可直接保存或联网规划'}</div>${!tailMode?'<button class="info green" onclick="editTail()">'+(d.tail?'编辑过站路线 · '+(d.tail.points.length-1)+' 段':'＋ 绘制下车后的班车路线')+'</button>':''}
+ <button style="display:${tailMode||d.tail?'none':'flex'}" class="info" onclick="pick(-1)">${d.beyond?'过站方向 · '+esc(d.beyond.n):'＋ 过站后的途经点（可选）'}</button>${d.beyond?'<button onclick="delete d.tail;delete d.beyond;paint();draw(d)">移除过站路线</button>':''}`:''}`
+}
+function editTail(){
+ parentRoute=d;tailMode=true;undoPoint=null
+ let start=clone(d.points.at(-1))
+ d=d.tail?clone(d.tail):{name:'过站路线',points:d.beyond?[start,clone(d.beyond)]:[start]}
+ beforeTail=JSON.stringify(d);go('edit');draw(d,true)
+}
+function backEdit(){
+ undoPoint=null;if(!tailMode){go(editingFrom);if(editingFrom!=='home')draw(line(),true);return}
+ d=parentRoute;parentRoute=null;tailMode=false;go('edit');draw(d,true)
+}
+function saveRoute(){if(planning)return toast('请等待规划完成');
+ if(tailMode){
+   if(d.points.length<2||dist(d.path||d.points)<.1)return toast('请至少绘制 100 米的过站路线')
+   if(dist([parentRoute.points.at(-1),d.points[0]])>.002)return toast('起点须为原下车点，请取消并重新绘制')
+   parentRoute.tail=d;parentRoute.beyond=d.points.at(-1);backEdit();toast('过站段已添加，请保存整条路线');return
+ }
+ if(d.points.length<2)return toast('请添加起点和终点')
+ if(!d.tail&&d.beyond&&dist([d.points.at(-1),d.beyond])<.2)return toast('过站点需距离终点至少 200 米')
+ oneTrip=null;d.target=d.points.at(-1);if(idx<0)idx=c.lines.length;c.lines[idx]=d;c.i=idx;commit();d=null;go('home');toast('路线已保存')
+}
+function move(i,j){undoPoint=null;let p=d.points;[p[i],p[i+j]]=[p[i+j],p[i]];dirty()}
+function pick(i,replace=false){let n=d.points.length;if(d.legacy&&n===1&&i==null)i=0;choose={i:i??(n<2?n:n-1),replace};go('pick')}
+function pickHtml(){
+ return `<div class="row"><button class="fit" onclick="go('edit')">返回</button><input id="q" enterkeyhint="search" onkeydown="if(event.key==='Enter'&&!event.isComposing)search()" placeholder="搜索公司、站点或道路"><button class="fit green" onclick="search()">搜索</button></div><div id="hits"></div><div id="chosen"></div><div class="hint">拖动地图对准十字，或长按地图精确选点。</div><div class="row"><button onclick="send('follow')">定位到我</button><button class="green" onclick="send('center')">选取中心点</button></div>`
+}
+function search(){if($('q').value.trim()){send('search',{q:$('q').value.trim()});$('hits').textContent='搜索中…';$('q').blur()}}
+function found(h){if(tab!=='pick')return;query=h;$('hits').innerHTML=h.map((a,i)=>`<button class="info" onclick="selectHit(${i})">${esc(a.n)}<small>${a.x.toFixed(4)}, ${a.y.toFixed(4)}</small></button>`).join('')||'未找到地点，请换关键词或在地图选点'}
+function selectHit(i){let a=query[i];$('hits').innerHTML='';focusPoints([a]);picked(a.x,a.y,a.n)}
+function picked(x,y,n){
+ if(tab==='edit'&&!planning)pick()
+ if(tab!=='pick')return
+ let i=choose.i,p=d.points;choose.p={x,y};$('hits').innerHTML=''
+ let label=i<0?'过站方向':choose.replace?p[i].n:p.length===0?'起点':p.length===1?(d.legacy?'起点':'终点'):'途经点'
+ $('chosen').innerHTML=`<input id="point" maxlength="28" value="${esc(n||label)}"><small>${x.toFixed(6)}, ${y.toFixed(6)}</small>${i>0&&p.length>1&&!choose.replace?`<select style="width:100%" onchange="choose.i=+this.value">${p.slice(1).map((a,j)=>`<option value="${j+1}" ${j+1===i?'selected':''}>插在 ${esc(p[j].n)} 和 ${esc(a.n)} 之间</option>`).join('')}</select>`:''}<button class="go" onclick="acceptPoint()">确认选点</button>`
+}
+function acceptPoint(){undoPoint=null;let a={...choose.p,n:$('point').value.trim()||'未命名站点'};if(choose.i<0){d.beyond=a;go('edit');draw(d)}else{d.points.splice(choose.i,+choose.replace,a);dirty()}}
+function plan(){undoPoint=null;planning={i:0,m:0,path:[]};draw(d,false,true);segment()}
+function segment(){paint();let i=planning.i;send('road',{a:d.points[i],b:d.points[i+1]})}
+function routed(m,path){
+ if(!planning)return
+ if(!m||!path?.length){planning=null;paint();draw(d);return toast('规划失败，保留原路线，请检查网络')}
+ planning.m+=m;planning.path.push(...path);planning.i++
+ if(planning.i<d.points.length-1)return segment()
+ d.meters=planning.m;d.path=thin(planning.path,1800);planning=null;paint();draw(d,true)
+}
+function thin(p,n){return p.length<=n?p:Array.from({length:n},(_,i)=>p[Math.round(i*(p.length-1)/(n-1))])}
+function historyView(i){
+ let p=c.lines[i].history;draw({path:p,points:[p[0],p.at(-1)].map((a,j)=>({...a,n:j?'结束':'出发'}))},true)
+ $('root').innerHTML=`<h2>最近一次轨迹</h2><p>${dist(p).toFixed(2)} km · ${p.length} 个采样点</p><input type="range" min="0" max="${p.length-1}" value="0" id="scrub"><p id="time">拖动查看当时位置</p><button class="go" id="adopt">用这段轨迹创建新路线</button><button class="info" onclick="go('home')">返回首页</button>`
+ $('scrub').oninput=e=>{let a=p[+e.target.value];focusPoints([a]);$('time').textContent=new Date(a.t*1000).toLocaleTimeString()+' '+(a.note||'');send('draw',{line:p,points:[{...a,n:'当时位置'}]})}
+ $('adopt').onclick=()=>{edit(-1);d.path=p;d.points=thin(p,Math.min(8,p.length)).map((a,j,q)=>({...a,n:j===0?'起点':j===q.length-1?'终点':'途经点 '+j}));paint();draw(d,true)}
+}
+function count(r){return r.once?1:Math.max(1,Math.min(6,Math.floor(+r.rounds||2)))}
+function roundText(n){return n===1?'只提醒一次，不重复叫醒。临站、到站和过站按各自设置提醒。':'首次点「我醒了」计 1 次，还需确认 '+(n-1)+' 次。未回应不计次。'}
+function slider(r){
+ let n=count(r)
+ return `<section class="card"><div class="row"><b>清醒确认次数</b><strong id="total" class="fit ey">${n} 次</strong></div>
+ <input aria-label="清醒确认次数" id="rounds" type="range" min="1" max="6" step="1" value="${n}" style="display:block;padding:0;accent-color:#087f70;margin:0" oninput="showRounds(+this.value)" onchange="saveRounds(+this.value)">
+ <div style="display:flex;justify-content:space-between;color:#46746d;padding:0 5px">${[1,2,3,4,5,6].map(i=>'<b>'+i+'</b>').join('')}</div><small style="margin-top:8px" id="roundHint">${roundText(n)}</small></section>`
+}
+function showRounds(n){$('roundDetails').hidden=n===1;$('total').textContent=n+' 次';$('roundHint').textContent=roundText(n)}
+function saveRounds(n){line().rounds=n;line().once=n===1;showRounds(n);commit()}
+function refreshCheck(){
+ let el=$('awake');if(!el||!v||!v.ride||v.passed)return
+ if(v.confirmed){el.disabled=true;el.textContent='已确认 '+v.done+'/'+v.rounds;return}
+ if(v.checkAt){
+ let left=Math.ceil(v.checkAt-Date.now()/1000)
+ el.disabled=left>0;el.textContent=left>0?Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+' 后确认 '+(v.done+1)+'/'+v.rounds:'确认仍清醒 '+(v.done+1)+'/'+v.rounds
+ }
+}
+if(typeof setInterval==='function')setInterval(refreshCheck,500)
+const stages={timer:'备用倒计时',wake:'提前叫醒',check:'后续清醒确认',urgent:'未应答加强',pass:'疑似过站',punch:'公司打卡',near:'即将到站',arrive:'已经到站'}
+const built=['系统提示','轻铃','三连短鸣','脉冲','急促','警报'],defaults=[2,1,3,4,5,2,2,4]
+let pendingAudio=null,removeID=null,sim=null
+function library(){
+ c.sounds=c.sounds||[]
+ for(let r of c.lines)for(let [k,id] of Object.entries(r.tones||{}))
+ if(id>=10&&!c.sounds.some(q=>q.id===id))c.sounds.push({id,name:'原有 · '+(stages[k]||id)})
+ return c.sounds
+}
+function selected(r,k){return r.tones?.[k]??defaults[Object.keys(stages).indexOf(k)]}
+function usage(id){
+ return c.lines.flatMap((r,i)=>Object.keys(stages).filter(k=>selected(r,k)===id).map(k=>name(r,i)+' / '+stages[k]))
+}
+function setTone(k,id){let r=line();r.tones=r.tones||{};r.tones[k]=id;commit();paint()}
+function cycleMedia(k){
+ let r=line();r.media=r.media||{};r.media[k]=((r.media[k]||0)+1)%3;commit();paint()
+}
+function listen(id,mode=0){send('listen',{mode,noResume:!!line().noResume,file:id===0?'':(id>=10?'custom':'signal')+id+'.wav'})}
+function preview(k){listen(selected(line(),k),line().media?.[k]||0)}
+function soundOptions(r){
+ let options=[...built.map((name,id)=>({name,id})),...library()]
+ return Object.keys(stages).map(k=>{
+ let val=selected(r,k),mode=r.media?.[k]||0
+ return `<div class="line"><div class="grow" style="min-width:0"><small>${stages[k]}</small><select style="max-width:100%;width:100%" onchange="setTone('${k}',+this.value)">${options.map(t=>'<option value="'+t.id+'" '+(t.id===val?'selected':'')+'>'+esc(t.name)+'</option>').join('')}</select></div><button onclick="preview('${k}')">▷ 试听</button><button style="width:73px;background:${mode?'#d9f5ea':'#f3f6f6'}" onclick="cycleMedia('${k}')">${['正常','↓ 压低','Ⅱ 暂停'][mode]}</button></div>`
+ }).join('')
+}
+let demo=null
+function demoStart(){
+ if(sim){clearInterval(sim);sim=null}
+ go('practice')
+ demo={done:0,stage:'',late:false}
+ demoNext('wake')
+}
+function demoNext(k){
+ if(!demo)return
+ let r=line()
+ if((k==='punch'&&!r.punch)||(k==='near'&&r.noNear)||(k==='arrive'&&r.noArrival)||(k==='pass'&&r.noOver))return demoNext(({punch:'near',near:'arrive',arrive:'pass',pass:'finish'})[k])
+ demo.stage=k
+ let ask=['wake','check','urgent'].includes(k)
+ let details={wake:'提前叫醒 · 点下方按钮开始确认',check:'请再次确认清醒',urgent:'本轮没有及时应答，已加强提醒',wait:'已收到回应，等待下一轮',punch:'已进入公司打卡圈',near:'还剩 '+(r.close||500)+' 米',arrive:'进入下车点 '+(r.arrival||80)+' 米内',pass:'沿过站路线继续行驶',finish:'模拟行程已结束'}
+ $('root').innerHTML=`<div class="ey">前台演练 · 不写入实际行程</div><h2>${stages[k]||details[k]}</h2><div class="card"><b>清醒确认　${demo.done} / ${count(r)}</b><progress value="${demo.done}" max="${count(r)}"></progress><p>${stages[k]?details[k]:''}</p><div id="remain"></div></div>${ask?`<button class="go" onclick="demoAck()">${demo.done?'确认仍清醒':'我醒了'} · ${demo.done+1}/${count(r)}</button>`:''}<div class="row">${k!=='finish'?'<button onclick="demoNext(\'pass\')">模拟过站</button>':''}<button onclick="go('system')">退出演练</button></div><small>演练会发出真实试听通知。每轮等待 6 秒，未响应 8 秒后加强，正式行程使用路线设置。提前叫醒和过站可在这里单独测试。</small>`
+ if(stages[k])preview(k)
+ if(sim)clearInterval(sim);sim=null
+ if(k==='finish')return
+ let next={wake:count(r)>1?'urgent':'punch',wait:'check',check:'urgent',urgent:'punch',punch:'near',near:'arrive',arrive:'pass',pass:'finish'}[k]
+ let left=k==='wait'?6:8
+ function tick(){if($('remain'))$('remain').textContent=left+' 秒后 · '+(stages[next]||'演练完成')}
+ tick();sim=setInterval(()=>{if(--left<=0)demoNext(next);else tick()},1000)
+}
+function demoAck(){
+ if(!demo||!['wake','check','urgent'].includes(demo.stage))return
+ demo.done++
+ demoNext(demo.done>=count(line())?'punch':'wait')
+}
+
+function simulate(){
+ if(sim){clearInterval(sim);sim=null;toast('已停止');return}
+ let list=['timer','wake','punch','check','urgent','near','arrive','pass']
+ let step=()=>{if(tab!=='system'||!list.length){clearInterval(sim);sim=null;return}let k=list.shift();$('sim').textContent='模拟 · '+stages[k];preview(k)}
+ sim=setInterval(step,8500);step()
+}
+function soundPage(){
+ return `<div class="row"><h2>共享音频库</h2><button onclick="go('system')">返回系统设置</button></div><p class="hint">所有路线共用，重命名同步生效。选择短于 30 秒的 WAV、MP3 或 M4A，最大 8 MB。</p><input id="wav" type="file" accept=".wav,.mp3,.m4a,audio/*" onchange="prepareSound(this.files[0])"><div id="newSound"></div>${library().map(q=>{
+ let refs=usage(q.id)
+ return `<div class="card"><input id="name${q.id}" maxlength="32" value="${esc(q.name)}"><small>${q.seconds?q.seconds+' 秒 · '+q.kb+' KB':'旧版文件'} · ${refs.length} 处使用</small><small>${esc(refs.join('，'))}</small><div class="row"><button onclick="renameSound(${q.id})">保存名称</button><button onclick="listen(${q.id})">试听</button><button class="danger" onclick="removeSound(${q.id})">删除</button></div><div id="remove${q.id}"></div></div>`
+ }).join('')}`
+}
+function renameSound(id){let q=library().find(a=>a.id===id);q.name=$('name'+id).value.trim()||q.name;commit();paint();toast('名称已更新')}
+function removeSound(id){
+ if(usage(id).length)return toast('请先在使用中的路线更换声音')
+ $('remove'+id).innerHTML='<button class="bad" onclick="removeID='+id+';send(\'erase\',{slot:'+id+'})">确认永久删除</button>'
+}
+function erased(ok){if(!ok)return toast('删除失败');c.sounds=library().filter(x=>x.id!==removeID);commit();paint();toast('已删除')}
+function encodePCM(buf){
+ let n=buf.length,rate=buf.sampleRate,bytes=new Uint8Array(44+2*n),w=new DataView(bytes.buffer)
+ function str(i,s){for(let j=0;j<s.length;j++)bytes[i+j]=s.charCodeAt(j)}
+ const a=(i,v)=>w.setUint32(i,v,true),b=(i,v)=>w.setUint16(i,v,true)
+ str(0,'RIFF');a(4,36+n*2);str(8,'WAVEfmt ');a(16,16);b(20,1);b(22,1);a(24,rate);a(28,rate*2);b(32,2);b(34,16);str(36,'data');a(40,n*2)
+ let channels=Array.from({length:buf.numberOfChannels},(_,i)=>buf.getChannelData(i))
+ for(let i=0;i<n;i++){let sample=0;for(let ch of channels)sample+=ch[i];w.setInt16(44+i*2,Math.max(-1,Math.min(1,sample/channels.length))*32767,true)}
+ return bytes
+}
+async function prepareSound(file){
+ if(!file)return
+ if(file.size>8*1024*1024)return toast('文件超过 8 MB')
+ let id=16;while(library().some(q=>q.id===id))id++
+ if(id>=80)return toast('音频库已满，请先删除未使用的声音')
+ $('newSound').textContent='正在本机解码…'
+ try{
+ let ctx=new OfflineAudioContext(1,1,22050),buf=await ctx.decodeAudioData(await file.arrayBuffer())
+ if(!buf.duration||buf.duration>=30)throw Error()
+ let bytes=encodePCM(buf),b=''
+ for(let j=0;j<bytes.length;j+=8192)b+=String.fromCharCode(...bytes.subarray(j,j+8192))
+ pendingAudio={id,seconds:buf.duration.toFixed(1),kb:Math.ceil(bytes.length/1024)}
+ $('newSound').innerHTML='<div class="card"><input id="title" maxlength="32" value="'+esc(file.name.replace(/\.[^.]+$/,''))+'"><button class="go" id="saveSound">保存到共享库</button></div>'
+ $('saveSound').onclick=()=>{pendingAudio.name=$('title').value.trim()||'自定义声音 '+id;$('saveSound').textContent='正在保存…';$('saveSound').disabled=true;send('audio',{slot:id,base64:btoa(b)})}
+ }catch(e){if($('newSound'))$('newSound').textContent='无法解码，请选用短于 30 秒的非加密音频。'}
+}
+function imported(ok){if(!ok||!pendingAudio){if($('saveSound')){$('saveSound').disabled=false;$('saveSound').textContent='重试保存'}return toast('保存失败')}library().push(pendingAudio);pendingAudio=null;commit();paint();toast('已保存，可在每条路线中选择')}
+function logs(){return (v.ride?v.log:line().log)?.map(o=>'<small>'+new Date(o.t).toLocaleTimeString()+'　'+esc(o.text)+'</small>').join('')||'<small>暂无提醒计划</small>'}
+function telemetry(){
+ if(!v.fix)return '等待有效定位'
+ let age=Math.floor(Date.now()/1000-v.fix.t),dt=v.recheck||45
+ let next=new Date((v.fix.t+dt)*1000).toLocaleTimeString()
+ return '定位精度 '+(v.fix.accuracy?'±'+Math.round(v.fix.accuracy)+' m':'待更新')+' · '+(age>dt?'定位已过期':'最近定位')+' '+new Date(v.fix.t*1000).toLocaleTimeString()+' · '+Math.max(0,age)+' 秒前<br>预计复查 '+next+' · 移动时可能提前更新<br>移动阈值 '+Math.round(v.filter||20)+' m · '+Math.max(0,v.fix.v*3.6).toFixed(0)+' km/h'+(v.eta>0?'<br>预计到站 '+new Date((v.fix.t+v.eta*60)*1000).toLocaleTimeString():'')
+}
+const stops=[.48,.50,.80,.90];let size=.48,drag=null
+function resize(x){if(!stops.includes(x)||size===x)return;size=x;send('resize',{size})}
+function footer(){
+ $('dock').innerHTML=v.ride?'<div class="row"><button id="awake" class="go" onclick="send(\'awake\')">我醒了 · 1/'+(v.rounds||2)+'</button><button class="bad fit" onclick="stopTrip()">结束行程</button></div>':v.recording?'<button class="go" onclick="send(\'finish\')">结束录制</button>':tab==='edit'?'<div class="row"><button onclick="leaveEdit()">取消</button><button class="go" onclick="saveRoute()">保存路线</button></div>':tab==='pick'?'<div class="row"><button onclick="go(\'edit\')">返回</button><button onclick="send(\'center\')">选取中心点</button></div>':nav()
+ if(v.ride&&v.passed){$('awake').disabled=true;$('awake').textContent='疑似过站'}
+}
+if(typeof document.addEventListener==='function'){
+ let grip=$('grip')
+ grip.onpointerdown=e=>{drag={y:e.screenY,i:stops.indexOf(size)};grip.setPointerCapture(e.pointerId)}
+ grip.onpointerup=e=>{
+  if(!drag)return
+  const {i,y}=drag,dy=y-e.screenY;drag=null
+  let target=Math.abs(dy)<6?(i+1)%4:Math.abs(dy)<16?i:Math.min(3,Math.max(0,i+Math.sign(dy)))
+  resize(stops[target])
+ }
+ grip.onpointercancel=grip.onlostpointercapture=()=>drag=null
+ setInterval(()=>{updateRide();if($('tele'))$('tele').innerHTML=telemetry()},1000)
+}
+send('ready')
+</script></html>
