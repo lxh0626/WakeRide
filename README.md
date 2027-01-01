@@ -6,6 +6,7 @@
 
 **在班车上安心睡一会儿，快到站时再醒来。**
 
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-087F70?style=flat-square)](LICENSE)
 ![iOS 17+](https://img.shields.io/badge/iOS-17%2B-162D35?style=flat-square)
 ![WakeRide 5.2](https://img.shields.io/badge/WakeRide-5.2-087F70?style=flat-square)
 [![WakeRide Live 构建状态](https://github.com/lxh0626/WakeRide/actions/workflows/live.yml/badge.svg)](https://github.com/lxh0626/WakeRide/actions/workflows/live.yml)
@@ -191,6 +192,17 @@ node cards.js
 如果某次提醒早了、晚了，或者你找到了一种更舒服的通勤设置，欢迎[分享使用反馈](https://github.com/lxh0626/WakeRide/issues)。附上设备型号、iOS 版本、醒站版本，以及当时是否锁屏、是否连接耳机，往往比单独一张截图更有帮助。
 
 也欢迎[提交 Pull Request](https://github.com/lxh0626/WakeRide/compare)。希望下一次坐上班车时，你能少看几次时间，多睡一会儿。
+
+## 开源许可
+
+醒站（WakeRide）采用 [GNU 通用公共许可证第 3 版](LICENSE)（`GPL-3.0-only`）。
+
+欢迎把醒站改成适合自己通勤的样子。你可以私下修改、编译并自用，无需公开个人改动。如果你把基于醒站的修改版分享给别人，也请把继续改进它的自由留给下一位使用者。
+
+- 分发修改版时，须按 GPLv3 授权整个受该许可约束的衍生作品，保留相关版权和许可声明，附上许可证，并注明修改及日期。
+- 分发 IPA 等二进制版本时，须按 GPLv3 第 6 条向接收者提供完整对应源码。一种方便的做法是在同一个发布页提供该版本的源码和构建脚本，并明确标出下载链接。
+
+以上是使用提示，具体条款以 [LICENSE](LICENSE) 为准。
 
 ## Star 趋势
 
