@@ -17,7 +17,9 @@ test "$(plutil -extract NSExtension.NSExtensionPointIdentifier raw "$widget/Info
 otool -ov "$app/WakeRide" > "$out/objc.txt"
 grep -q WRLiveBridge "$out/objc.txt"
 mkdir -p "$out/Payload" dist
+grep -q 'markTimeSensitive:' "$out/objc.txt"
+cp ios/Host.entitlements dist/WakeRide-Host.entitlements
 ditto "$app" "$out/Payload/WakeRide.app"
-dest="$PWD/dist/WakeRide-5.1-Live-unsigned.ipa"
+dest="$PWD/dist/WakeRide-5.2-Live-unsigned.ipa"
 (cd "$out" && /usr/bin/zip -qry "$dest" Payload)
 unzip -tq "$dest"

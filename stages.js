@@ -87,3 +87,17 @@ res=op('start');assert.equal(res.delay,900);assert.equal(res.repeat,0)
 op('stop');assert.equal(op('start').delay,2100)
 op('stop');a.requestMinutes=0;assert.equal(op('start').delay,0)
 assert.equal(r.timer,35)
+
+op('stop')
+assert.equal(a.render().firstSensitive,false)
+r.sensitive={timer:true,urgent:true,near:true,punch:true}
+a.phase='timer'
+res=a.render()
+assert.ok(res.firstSensitive&&res.nextSensitive&&res.nearSensitive&&res.punchSensitive&&!res.arriveSensitive)
+a.phase='pass'
+assert.ok(!a.render().firstSensitive&&!a.render().nextSensitive)
+r.sensitive.pass=true
+assert.ok(a.render().firstSensitive&&a.render().nextSensitive)
+a.cfg.i=1
+assert.equal(a.render().firstSensitive,false)
+console.log('Per-route and per-stage notification levels passed')

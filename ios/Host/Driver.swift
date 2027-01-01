@@ -3,6 +3,10 @@ import ActivityKit
 import UserNotifications
 
 @objc(WRLiveBridge) final class WRLiveBridge: NSObject {
+    @objc(markTimeSensitive:) static func markTimeSensitive(_ content: UNMutableNotificationContent) {
+        content.interruptionLevel = .timeSensitive
+    }
+
     @objc(updateJSONString:) static func updateJSONString(_ text: NSString) {
         let json = text as String
         Task { @MainActor in

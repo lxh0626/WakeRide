@@ -3,7 +3,16 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;color:#17353b;font:14px -apple-system,"PingFang SC",sans-serif}button,input,select{font:inherit;border:0;color:inherit;min-height:39px;border-radius:13px;padding:9px 12px;background:#f0f5f5;max-width:100%}button{font-weight:550}button:active{opacity:.6}input{font-size:16px;width:100%;min-width:0}main{padding:0 18px 42px}.bar{width:36px;height:4px;border-radius:9px;background:#d9e4e4;margin:9px auto 12px}.row,nav{display:flex;align-items:center;gap:8px;margin:9px 0}.row>*{flex:1;min-width:0}.row>.fit{flex:none}.tab{background:#f0f4f5;border-radius:15px;padding:3px;display:flex}.tab button{flex:1;min-height:32px;padding:5px}.sel{background:#183f3e;color:white}.green{color:#087c6b;background:#e8f6f2}.go{background:#078471;color:white;min-height:50px;font-size:17px;border-radius:17px;width:100%;box-shadow:0 5px 10px #07847120}.bad{background:#fff1ef;color:#c44841}small,.hint{display:block;color:#74888f;font-size:12px;line-height:1.6;font-weight:400}h2{margin:3px 0;font-size:23px;letter-spacing:-.6px;overflow-wrap:anywhere}b{font-weight:650}.ey{color:#078471;font-size:12px;letter-spacing:1px;font-weight:650}.info{display:flex;text-align:left;align-items:center;width:100%;gap:11px;padding:12px;margin:12px 0}.icon{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:#dcf0ea;color:#087e70}.grow{flex:1}.stats{display:flex;gap:14px;margin:14px 0}.stats div{flex:1}.stats div+div{border-left:1px solid #e3ebeb;padding-left:12px}.stats b{font-size:19px}.line{border-bottom:1px solid #edf1f1;padding:6px 0;margin:0;display:flex;align-items:center;gap:5px}.line button{background:white;padding:7px 5px}.line .grow{text-align:left;overflow-wrap:anywhere}.line select{max-width:48%;font-size:14px}.num{background:#eaf1ff;color:#3575d5;border-radius:10px;padding:5px 8px}.num:first-child{font-size:12px}nav{border-top:1px solid #e5ecec;padding-top:6px}nav button{flex:1;background:white;font-size:12px;color:#75878e}nav svg{display:block;margin:0 auto 3px}.active{color:#087e70}#toast{position:fixed;bottom:24px;background:#173a39;color:white;border-radius:12px;padding:10px 14px;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;pointer-events:none;z-index:9}#toast:empty{display:none}.card{padding:13px;background:#f3f7f7;border-radius:18px;margin:12px 0}.card button{background:white}.card h2{font-size:18px}.hint{margin:8px 0}.danger{color:#d25044}progress{accent-color:#078471;width:100%}svg{vertical-align:middle}button:disabled{opacity:.4}
 
-html,body{height:100%;overflow:hidden}body{display:flex;flex-direction:column}
+html,body{height:100%;overflow:hidden}body{display:flex;flex-direction:column;position:absolute;bottom:0;width:100%;height:48%;transition:height .38s cubic-bezier(.18,.8,.23,1)}
+@media(prefers-reduced-motion:reduce){body{transition:none}}
+body.home #grip{visibility:hidden;padding:4px 0}
+#chips{flex:1;min-width:0;overflow:hidden}
+#chips button{padding-inline:9px}
+.moreRoute{position:relative;min-width:0;max-width:100%;padding:9px 10px;background:#f0f5f5;border-radius:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:550}
+.moreRoute.current{background:#143f3b;color:white}
+.moreRoute select{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.moreRoute:focus-within{outline:2px solid #087f70;outline-offset:-2px}
+.routeHint{display:block;margin:-4px 0 6px}
 #grip{padding:10px 0 12px;touch-action:none;flex:none}#grip .bar{margin:0 auto;width:48px;height:5px;background:#b9c9c8}
 main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 18px 16px;overflow-anchor:none}
 #dock{flex:none;border-top:1px solid #e0eae8;padding:5px 15px max(30px,env(safe-area-inset-bottom));background:white}
@@ -23,12 +32,12 @@ main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 1
 .pref h4{margin:18px 0 5px;color:#08786b}.reset{background:white;color:#08786b;margin-top:14px;width:100%}
 #grip:active .bar{background:#087f70}
 
-:is(#chips,[data-copy="chips"]){display:flex;overflow-x:auto;gap:6px;scrollbar-width:none}:is(#chips,[data-copy="chips"]) button{white-space:nowrap;flex:none}:is(#chips,[data-copy="chips"]) button[aria-pressed=true]{background:#143f3b;color:white}
+:is(#chips,[data-copy="chips"]){display:flex;overflow:hidden;gap:6px;scrollbar-width:none}:is(#chips,[data-copy="chips"]) button{white-space:nowrap;flex:none}:is(#chips,[data-copy="chips"]) button[aria-pressed=true]{background:#143f3b;color:white}
 :is(#root,[data-copy="root"]) h2{overflow-wrap:anywhere}.quick{font-weight:600;padding:0 3px;margin:11px 0 15px}.quick select{font-size:16px}
 .summary,.banner{background:#eaf7f3;color:#155749;padding:15px;border-radius:17px;line-height:1.55}.summary p{margin:8px 0;font-size:14px}.summary small,.banner small{color:#47756e}.banner .danger{color:#ac442c}.tag{background:#def4ee;color:#076654;padding:7px 11px;border-radius:20px;font-size:12px}.tag.bad{background:#ffede8;color:#ba4027}
 .trip{margin:12px 0;gap:6px}.trip b{font-size:clamp(16px,4.6vw,22px);white-space:nowrap}.trip div+div{padding-left:8px}
 details{padding:12px;border:1px solid #e1ebeb;border-radius:16px}summary{font-weight:600;color:#327068;cursor:pointer}:is(#tele,[data-copy="tele"]){font-size:13px;line-height:1.65}
-dialog{width:88%;max-width:390px;background:white;border:none;border-radius:22px;padding:20px;color:#17353b}dialog::backdrop{background:#0e2e375e}dialog p{line-height:1.6;color:#567178}dialog button{min-height:45px}
+dialog{top:var(--sheet-top,52%);max-height:calc(98% - var(--sheet-top,52%));overflow:auto;width:88%;max-width:390px;background:white;border:none;border-radius:22px;padding:20px;color:#17353b}dialog::backdrop{background:#0e2e375e}dialog p{line-height:1.6;color:#567178}dialog button{min-height:45px}
 #dock .bad{font-size:14px}.line button{min-width:34px;min-height:42px}:is(#roundDetails,[data-copy="roundDetails"])[hidden]{display:none}:is(#root,[data-copy="root"]) .pref .card{margin-top:0}
 @media (prefers-reduced-motion:no-preference){
  button{transition:opacity .12s,scale .14s}
@@ -50,19 +59,19 @@ function receive(data){
  if(changed){
   const next=v.ride?'ride':v.recording?'record':'home'
   const enter=first?()=>{}:transitionTo(next)
-  oneTrip=null;$('root').scrollTop=0;tab=next;paint();enter();draw(line(),true);return
+  oneTrip=null;$('root').scrollTop=0;tab=next;const moved=placePanel(next);paint();enter();draw(line(),true,false,!moved);return
  }
  if(tab==='record'||tab==='ride'){if(tab==='ride'||v.recording)paint();if(v.last&&v.track!==lastCount){lastCount=v.track;if(tab==='record')focusPoints([v.last])}}
  if(tab==='home'&&$('location'))$('location').textContent=v.detail
  if(previous!==v.message&&!first&&tab!=='ride')toast(v.message)
  previous=v.message
 }
-function focusPoints(p){
+function focusPoints(p,animated=true){
  if(!p.length)return
  let a=p.map(k=>k.x),b=p.map(k=>k.y),x=(Math.max(...a)+Math.min(...a))/2,y=(Math.max(...b)+Math.min(...b))/2
- send('focus',{x,y,dx:Math.min(160,Math.max(.008,(Math.max(...a)-Math.min(...a))*1.65)),dy:Math.min(340,Math.max(.008,(Math.max(...b)-Math.min(...b))*1.5))})
+ send('focus',{animated:animated&&!reducedMotion(),x,y,dx:Math.min(160,Math.max(.008,(Math.max(...a)-Math.min(...a))*1.65)),dy:Math.min(340,Math.max(.008,(Math.max(...b)-Math.min(...b))*1.5))})
 }
-function draw(r,fit=false,blank=false){
+function draw(r,fit=false,blank=false,animated=true){
  let p=pts(r).slice();if(!p.length&&r.target)p.push(r.target)
  let t=r===d?p.length>1?p.at(-1):null:end(r),path=r.path||p
  let points=p.map((a,i)=>({...a,n:(i===0&&p.length>1?'起点 · ':i===p.length-1?'终点 · ':i+' · ')+a.n}))
@@ -71,7 +80,7 @@ function draw(r,fit=false,blank=false){
  if(tail.length>1)points.push({...tail.at(-1),n:'过站段终点'})
  let o={tail:tail.slice(0,2000),points:points.slice(0,100),line:blank?[]:path.slice(0,2000),radius:(r.tune||2)*1000}
  if(t)o.target=t
- send('draw',o);if(fit)focusPoints([...(path.length?path:points),...tail])
+ send('draw',o);if(fit)focusPoints([...path,...points,...tail],animated)
 }
 function commit(){send('cfg',{cfg:c})}
 function reducedMotion(){
@@ -90,11 +99,9 @@ function transitionTo(next,direction=0){
  old.querySelectorAll('[id]').forEach(el=>{el.dataset.copy=el.id;el.removeAttribute('id')})
  old.setAttribute('aria-hidden','true')
  old.inert=true
- old.style.cssText='position:fixed;left:0;right:0;top:'+root.offsetTop+'px;bottom:'+$('dock').offsetHeight+'px;overflow:hidden;pointer-events:none'
+ old.style.cssText='position:fixed;left:0;right:0;top:'+root.getBoundingClientRect().top+'px;bottom:'+$('dock').offsetHeight+'px;overflow:hidden;pointer-events:none'
  document.body.append(old)
  old.scrollTop=root.scrollTop
- const chips=old.querySelector('[data-copy=chips]')
- if(chips)chips.scrollLeft=$('chips').scrollLeft
  return ()=>{
   const timing={duration:290,easing:'cubic-bezier(.22,.75,.22,1)'}
   const incoming=root.animate([{opacity:0,transform:'translateX('+sign*32+'px)'},{opacity:1,transform:'none'}],timing)
@@ -106,13 +113,20 @@ function transitionTo(next,direction=0){
   stopTransition=incoming.onfinish=incoming.oncancel=cleanup
  }
 }
+function placePanel(t){
+ document.body?.classList.toggle('home',t==='home')
+ drag=null
+ if(['settings','sounds','system'].includes(t))return resize(.8)
+ if(['home','pick'].includes(t))return resize(.48)
+ return false
+}
 function go(t,direction=0){
  if(sim){clearInterval(sim);sim=null}
  demo=null
  if(planning)return toast('正在规划路线')
  const enter=transitionTo(t,direction)
- $('root').scrollTop=0;tab=t;if(t==='settings'||t==='sounds'||t==='system')resize(.8);else if(t==='home'||t==='pick')resize(.48);send('pin',{hide:t!=='pick'});paint();enter();scrollTo(0,0)
- if(t==='home')draw(line(),true)
+ $('root').scrollTop=0;tab=t;const moved=placePanel(t);send('pin',{hide:t!=='pick'});paint();enter();scrollTo(0,0)
+ if(t!=='pick')draw(t==='edit'?d:line(),true,false,!moved)
 }
 function nav(){return '<nav>'+['home','routes','settings'].map((k,i)=>'<button class="'+((tab===k||k==='settings'&&['system','sounds','practice'].includes(tab))?'active':'')+'" onclick="go(\''+k+'\')">'+icon(i)+['守护','我的路线','设置'][i]+'</button>').join('')+'</nav>'}
 function use(i){const dir=tab==='home'?Math.sign(i-c.i):0;oneTrip=null;c.i=i;commit();go('home',dir)}
@@ -143,7 +157,7 @@ function routePrefs(r){
  section('<b>备用倒计时</b>','从开始守护时计时。',field('timer','倒计时时长',[0,5,10,15,20,25,30,35,40,45,50,60],0,' 分钟'))+
  section(sw('eco','激进省电'),'仅对这条路线放宽远程移动阈值。临近下车点后恢复精细定位。')+
  section(sw('noResume','暂停后请求恢复播放',true),'仅影响本路线的暂停模式。')+
- section('<b>分阶段声音与媒体</b>','音频从系统设置的共享库中选择。点右侧切换正常、压低或暂停。',soundOptions(r))+
+ section('<b>分阶段通知与声音</b>','媒体按钮可切换正常、压低或暂停。时效性通知需自签权限和系统设置支持，勿扰模式也需允许即时通知。振动和静音仍由系统控制。',soundOptions(r))+
  section('<b>最近一次行程</b>','提醒计划不代表系统已实际播放。',logs())
 }
 function setRule(k,val){c.location={...c.location,[k]:val};commit();paint()}
@@ -174,7 +188,7 @@ function systemPrefs(){
  field('check','复查间隔',[10,15,20,30,45],30,' 秒',true)+
  '<button class="reset" onclick="resetRules()">恢复定位默认值</button>')+
  section('<b>演练与测试</b>','使用「'+esc(name(line(),c.i))+'」的声音和媒体配置。演练会发出真实通知，不记录为出行。测试前请允许通知。',
- `<button class="info green" onclick="demoStart()">演练清醒确认与过站提醒　›</button><div id="sim" class="hint"></div><button class="info" onclick="simulate()">按阶段试听 / 停止</button><button class="info" onclick="send('test')">8 秒锁屏通知测试</button><small>点测试后立即锁屏，检查是否有声音。静音和专注模式可能影响提醒。</small>`)+
+ `<button class="info green" onclick="demoStart()">演练清醒确认与过站提醒　›</button><div id="sim" class="hint"></div><button class="info" onclick="simulate()">按阶段试听 / 停止</button><button class="info" onclick="testLevel(false)">8 秒锁屏测试 · 普通</button>${v.liveAvailable?'<button class="info" onclick="testLevel(true)">8 秒锁屏测试 · 时效性</button><small>请分别测试，后一次会替换未发出的测试。打开勿扰并允许即时通知，勿将醒站整个加入白名单，才能比较两种级别。</small>':''}<small>点测试后立即锁屏，检查是否有声音。静音和专注模式可能影响提醒。</small>`)+
  section('<b>使用说明</b>','上下滑动手柄，松手切换一档；轻点循环切换。停止行程才会取消所有行程提醒。路线和最近轨迹保存在本机，地点搜索和道路规划需要网络。')+ruleSummary()
 }
 
@@ -189,9 +203,13 @@ function ruleSummary(){
  <p><b>激进省电或手机开启低电量模式时</b><br>离下车点至少 ${far} 公里时，原本最多每 ${m} 米查一次，会放宽到最多每 ${e} 米查一次。${line().eco?'这条路线已开启激进省电。':''}</p>
  <small>车在开，主要看走了多远；位置没更新，再看等了多久。${sec>Math.ceil(review)?'你设置的远程上限是 '+sec+' 秒，按当前距离设置可能提前复查。':''}实际更新时间还受 iOS 调度和信号影响。</small></section>`
 }
+function moreRoutes(){
+ if(c.lines.length<=2)return ''
+ return `<label class="moreRoute ${c.i>=2?'current':''}">${c.i>=2?esc(name(line(),c.i)):'…'}<select aria-label="切换其他路线" onchange="use(+this.value)"><option value="" disabled ${c.i<2?'selected':''}>选择其他路线</option>${c.lines.slice(2).map((r,j)=>`<option value="${j+2}" ${c.i===j+2?'selected':''}>${esc(name(r,j+2))}</option>`).join('')}</select></label>`
+}
 function quickHome(r,p,t){
  const mins=oneTrip??r.timer??0
- return `<div class="row"><div id="chips">${c.lines.map((q,i)=>`<button aria-pressed="${i===c.i}" onclick="use(${i})">${i===0?'☀ 上班':i===1?'☾ 下班':esc(name(q,i))}</button>`).join('')}</div><button class="fit green" onclick="send('follow')">◎ 定位</button></div>
+ return `<div class="row"><div id="chips">${c.lines.slice(0,2).map((q,i)=>`<button aria-pressed="${i===c.i}" onclick="use(${i})">${i===0?'☀ 上班':'☾ 下班'}</button>`).join('')}${moreRoutes()}</div><button class="fit green" onclick="send('follow')">◎ 定位</button></div>${c.lines.length>2?'<small class="routeHint">点'+(c.i>=2?'第三个路线名':'「…」')+'可切换其他路线</small>':''}
  <div class="row"><div><div class="ey">${esc(name(r,c.i))}</div><h2>${esc(t?.n||(t?'已保存的下车点':'设置你的通勤路线'))}</h2><small>${p.length>1?esc(p[0].n)+' 出发 · '+(r.meters?r.meters/1000:dist(r.path||p)).toFixed(1)+' km · '+(p.length-2)+' 个途经点':'可先选点，或只用倒计时'}</small></div><button class="fit" onclick="edit(c.i)">${t?'编辑路线':'地图选点'}</button></div>
  <button class="info" onclick="go('settings')"><span class="icon">${icon(3)}</span><span class="grow">${r.noWake?'提前叫醒已关闭':'提前 '+(r.tune||2)+' 公里或 '+(r.lead||5)+' 分钟'}<small>${count(r)===1?'仅确认一次':count(r)+' 次确认 · 间隔 '+(r.gap||2)+' 分钟'}${r.noOver?'':' · 过站预警'}</small></span>›</button>
  <label class="row quick"><span>本次倒计时<small>不改路线默认值</small></span><select class="fit" id="quickTimer" onchange="oneTrip=+this.value;paint()">${[0,5,10,15,20,25,30,35,40,45,50,60].map(n=>'<option value="'+n+'" '+(n===mins?'selected':'')+'>'+(n?n+' 分钟':'关闭')+(n===(r.timer||0)?' · 默认':'')+'</option>').join('')}</select></label>
@@ -250,7 +268,7 @@ function paint(){
  if(tab==='ride')html=rideView(r)
  let scroll=$('root').scrollTop
  $('root').innerHTML=html;$('root').scrollTop=scroll
- if(tab==='home'&&$('chips')?.querySelector){let chips=$('chips'),selectedChip=chips.querySelector('[aria-pressed=true]');if(selectedChip)chips.scrollLeft=Math.max(0,selectedChip.offsetLeft-chips.offsetLeft-10)}
+
  if(tab!=='ride'||!$('awake')||!$('awake').isConnected)footer()
  if(tab==='ride'&&v.passed){$('awake').disabled=true;$('awake').textContent='疑似过站'}
  refreshCheck();updateRide()
@@ -262,7 +280,7 @@ function reverse(i){edit(i);idx=-1;d.name+=' · 返程';d.points.reverse();delet
 function edit(i){editingFrom=tab==='routes'?'routes':'home';undoPoint=null;tailMode=false;parentRoute=null;
  idx=i;d=i<0?{name:'新班车路线',points:[]}:clone(c.lines[i]);d.name=name(d,i);d.points=d.points||[]
  if(!d.points.length&&d.target){d.points=[{...d.target,n:'原下车点'}];d.legacy=true}
- beforeEdit=JSON.stringify(d);go('edit');draw(d,true)
+ beforeEdit=JSON.stringify(d);go('edit')
 }
 function dirty(){if(d.tail&&dist([d.tail.points[0],d.points.at(-1)||d.tail.points[0]])>.002){delete d.tail;delete d.beyond;toast('下车点已变更，请重画过站段')}if(d.points.length!==1)delete d.legacy;delete d.path;delete d.meters;delete d.target;go('edit');draw(d)}
 function editHtml(){
@@ -278,11 +296,11 @@ function editTail(){
  parentRoute=d;tailMode=true;undoPoint=null
  let start=clone(d.points.at(-1))
  d=d.tail?clone(d.tail):{name:'过站路线',points:d.beyond?[start,clone(d.beyond)]:[start]}
- beforeTail=JSON.stringify(d);go('edit',1);draw(d,true)
+ beforeTail=JSON.stringify(d);go('edit',1)
 }
 function backEdit(){
- undoPoint=null;if(!tailMode){go(editingFrom);if(editingFrom!=='home')draw(line(),true);return}
- d=parentRoute;parentRoute=null;tailMode=false;go('edit',-1);draw(d,true)
+ undoPoint=null;if(!tailMode){go(editingFrom);return}
+ d=parentRoute;parentRoute=null;tailMode=false;go('edit',-1)
 }
 function saveRoute(){if(planning)return toast('请等待规划完成');
  if(tailMode){
@@ -364,11 +382,18 @@ function cycleMedia(k){
 }
 function listen(id,mode=0){send('listen',{mode,noResume:!!line().noResume,file:id===0?'':(id>=10?'custom':'signal')+id+'.wav'})}
 function preview(k){listen(selected(line(),k),line().media?.[k]||0)}
+function setSensitive(k,enabled){
+ const r=line();r.sensitive={...r.sensitive,[k]:enabled};commit()
+}
+function testLevel(sensitive){
+ const label=(sensitive?'时效性':'普通')+'通知测试'
+ send('testLevel',{sensitive,label});toast('请锁屏，8 秒后测试'+(sensitive?'时效性':'普通')+'通知')
+}
 function soundOptions(r){
  let options=[...built.map((name,id)=>({name,id})),...library()]
  return Object.keys(stages).map(k=>{
  let val=selected(r,k),mode=r.media?.[k]||0
- return `<div class="line"><div class="grow" style="min-width:0"><small>${stages[k]}</small><select style="max-width:100%;width:100%" onchange="setTone('${k}',+this.value)">${options.map(t=>'<option value="'+t.id+'" '+(t.id===val?'selected':'')+'>'+esc(t.name)+'</option>').join('')}</select></div><button onclick="preview('${k}')">▷ 试听</button><button style="width:73px;background:${mode?'#d9f5ea':'#f3f6f6'}" onclick="cycleMedia('${k}')">${['正常','↓ 压低','Ⅱ 暂停'][mode]}</button></div>`
+ return `<div class="line"><div class="grow" style="min-width:0"><small>${stages[k]}</small><select style="max-width:100%;width:100%" onchange="setTone('${k}',+this.value)">${options.map(t=>'<option value="'+t.id+'" '+(t.id===val?'selected':'')+'>'+esc(t.name)+'</option>').join('')}</select></div><button onclick="preview('${k}')">▷ 试听</button><button style="width:73px;background:${mode?'#d9f5ea':'#f3f6f6'}" onclick="cycleMedia('${k}')">${['正常','↓ 压低','Ⅱ 暂停'][mode]}</button></div>${v.liveAvailable?`<label class="fieldRow">通知级别<select aria-label="${stages[k]}通知级别" onchange="setSensitive('${k}',this.value==='time')"><option value="normal">普通</option><option value="time" ${r.sensitive?.[k]===true?'selected':''}>时效性</option></select></label>`:''}`
  }).join('')
 }
 let demo=null
@@ -451,20 +476,32 @@ function telemetry(){
  let next=new Date((v.fix.t+dt)*1000).toLocaleTimeString()
  return '定位精度 '+(v.fix.accuracy?'±'+Math.round(v.fix.accuracy)+' m':'待更新')+' · '+(age>dt?'定位已过期':'最近定位')+' '+new Date(v.fix.t*1000).toLocaleTimeString()+' · '+Math.max(0,age)+' 秒前<br>预计复查 '+next+' · 移动时可能提前更新<br>移动阈值 '+Math.round(v.filter||20)+' m · '+Math.max(0,v.fix.v*3.6).toFixed(0)+' km/h'+(v.eta>0?'<br>预计到站 '+new Date((v.fix.t+v.eta*60)*1000).toLocaleTimeString():'')
 }
-const stops=[.48,.50,.80,.90];let size=.48,drag=null
-function resize(x){if(!stops.includes(x)||size===x)return;size=x;send('resize',{size,reduce:reducedMotion()})}
+const stops=[.48,.65,.80,.90];let size=.48,drag=null
+function resize(x){if(!stops.includes(x)||size===x||(tab==='home'&&x!==.48))return false
+ size=x
+ if(document.body){
+  document.body.style.height=(100*x)+'%'
+  document.body.style.setProperty('--sheet-top',(100-100*x)+'%')
+ }
+ send('resize',{size,reduce:reducedMotion()});return true}
 function footer(){
- $('dock').innerHTML=v.ride?'<div class="row"><button id="awake" class="go" onclick="send(\'awake\')">我醒了 · 1/'+(v.rounds||2)+'</button><button class="bad fit" onclick="stopTrip()">结束行程</button></div>':v.recording?'<button class="go" onclick="send(\'finish\')">结束录制</button>':tab==='edit'?'<div class="row"><button onclick="leaveEdit()">取消</button><button class="go" onclick="saveRoute()">保存路线</button></div>':tab==='pick'?'<div class="row"><button onclick="go(\'edit\')">返回</button><button onclick="send(\'center\')">选取中心点</button></div>':nav()
+ const dock=$('dock'),normal=!v.ride&&!v.recording&&!['edit','pick'].includes(tab)
+ if(normal&&dock.querySelector?.('nav')){
+  const active=tab==='home'?0:tab==='routes'?1:2
+  dock.querySelectorAll('nav button').forEach((el,i)=>el.classList.toggle('active',i===active))
+  return
+ }
+ dock.innerHTML=v.ride?'<div class="row"><button id="awake" class="go" onclick="send(\'awake\')">我醒了 · 1/'+(v.rounds||2)+'</button><button class="bad fit" onclick="stopTrip()">结束行程</button></div>':v.recording?'<button class="go" onclick="send(\'finish\')">结束录制</button>':tab==='edit'?'<div class="row"><button onclick="leaveEdit()">取消</button><button class="go" onclick="saveRoute()">保存路线</button></div>':tab==='pick'?'<div class="row"><button onclick="go(\'edit\')">返回</button><button onclick="send(\'center\')">选取中心点</button></div>':nav()
  if(v.ride&&v.passed){$('awake').disabled=true;$('awake').textContent='疑似过站'}
 }
 if(typeof document.addEventListener==='function'){
  let grip=$('grip')
- grip.onpointerdown=e=>{drag={y:e.screenY,i:stops.indexOf(size)};grip.setPointerCapture(e.pointerId)}
+ grip.onpointerdown=e=>{if(tab==='home')return;drag={y:e.screenY,i:stops.indexOf(size)};grip.setPointerCapture(e.pointerId)}
  grip.onpointerup=e=>{
   if(!drag)return
   const {i,y}=drag,dy=y-e.screenY;drag=null
   let target=Math.abs(dy)<6?(i+1)%4:Math.abs(dy)<16?i:Math.min(3,Math.max(0,i+Math.sign(dy)))
-  resize(stops[target])
+  if(resize(stops[target])&&!['pick','record','ride'].includes(tab))draw(tab==='edit'?d:line(),true,false,false)
  }
  grip.onpointercancel=grip.onlostpointercapture=()=>drag=null
  setInterval(()=>{updateRide();if($('tele'))$('tele').innerHTML=telemetry()},1000)

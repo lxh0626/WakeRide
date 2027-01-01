@@ -202,7 +202,10 @@ function runAction(op){
 }
 function render(){
  let r=cfg.lines[cfg.i]
- return {fullCancel,near:!!extra.near,arrive:!!extra.arrive,nearTone:tone(r,'near'),arriveTone:tone(r,'arrive'),firstTone:tone(r,phase),nextTone:tone(r,phase==='pass'?'pass':'urgent'),punchTone:tone(r,'punch'),nextText:phase==='pass'?alarm:'尚未确认清醒，请立即查看下车位置',ui:payload(),saved:JSON.stringify(cfg),status,detail,message,alarm,cancel,delay,repeat,clock,ride,
+ const sensitive=k=>r.sensitive?.[k]===true
+ return {firstSensitive:sensitive(phase),nextSensitive:sensitive(phase==='pass'?'pass':'urgent'),
+ punchSensitive:sensitive('punch'),nearSensitive:sensitive('near'),arriveSensitive:sensitive('arrive'),
+ fullCancel,near:!!extra.near,arrive:!!extra.arrive,nearTone:tone(r,'near'),arriveTone:tone(r,'arrive'),firstTone:tone(r,phase),nextTone:tone(r,phase==='pass'?'pass':'urgent'),punchTone:tone(r,'punch'),nextText:phase==='pass'?alarm:'尚未确认清醒，请立即查看下车位置',ui:payload(),saved:JSON.stringify(cfg),status,detail,message,alarm,cancel,delay,repeat,clock,ride,
  motion:!!r.eco,coarse:ride&&state.filter>300&&!weak,sample:ride&&((stopped&&Date.now()-stopped>6000&&Date.now()-stopped<16000)||weak||Date.now()/1000-state.time>(state.recheck||45)),filter:ride?(state.filter||20):10,
  title:cfg.i?'晚班    回家   ⇄':'早班    去公司   ⇄',
  target:r.target?'更新终点 · '+r.target.x.toFixed(4)+', '+r.target.y.toFixed(4):'用当前位置保存下车点',
