@@ -19,7 +19,7 @@ jobs:
         with:
           name: WakeRide-Live-unsigned
           path: |
-            dist/WakeRide-5.3-Live-unsigned.ipa
+            dist/WakeRide-5.2-Live-unsigned.ipa
             dist/WakeRide-Host.entitlements
           if-no-files-found: error
           retention-days: 5

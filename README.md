@@ -8,15 +8,13 @@
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-087F70?style=flat-square)](LICENSE)
 ![iOS 17+](https://img.shields.io/badge/iOS-17%2B-162D35?style=flat-square)
-![WakeRide 5.3](https://img.shields.io/badge/WakeRide-5.3-087F70?style=flat-square)
+![WakeRide 5.2](https://img.shields.io/badge/WakeRide-5.2-087F70?style=flat-square)
 [![WakeRide Live 构建状态](https://github.com/lxh0626/WakeRide/actions/workflows/live.yml/badge.svg)](https://github.com/lxh0626/WakeRide/actions/workflows/live.yml)
 [![GitHub Stars](https://img.shields.io/github/stars/lxh0626/WakeRide?style=flat-square&color=087F70)](https://github.com/lxh0626/WakeRide/stargazers)
 
 [认识醒站](#一趟班车) · [Fork 与编译](#自己编译) · [自签安装](#自签安装) · [第一次出发](#第一次出发) · [常见问题](#常见问题)
 
 </div>
-
-**5.3 · 液态玻璃**　Live 版在 iOS 26 及以上使用原生悬浮导航栏。开始守护后，导航栏切换为清醒确认和结束行程按钮。旧系统和 Status 版沿用原有底栏。
 
 ## 一趟班车
 
@@ -83,7 +81,7 @@
 
 | 文件 | 用途 |
 | --- | --- |
-| `WakeRide-5.3-Live-unsigned.ipa` | 待签名的 iPhone 安装包，内含主应用和实时活动扩展 |
+| `WakeRide-5.2-Live-unsigned.ipa` | 待签名的 iPhone 安装包，内含主应用和实时活动扩展 |
 | `WakeRide-Host.entitlements` | 主应用的权限声明参考，供核对时效性通知能力使用，不能代替签名证书或描述文件 |
 
 > [!IMPORTANT]
@@ -156,7 +154,7 @@
 
 ### macOS · Live 版
 
-安装完整 Xcode 26 或更新版本、XcodeGen、Python 3 和 Node.js 20 或更高版本。在仓库根目录运行与云端相同的脚本。
+安装完整 Xcode、XcodeGen、Python 3 和 Node.js 20 或更高版本。在仓库根目录运行与云端相同的脚本。
 
 ```bash
 bash build-live.sh
